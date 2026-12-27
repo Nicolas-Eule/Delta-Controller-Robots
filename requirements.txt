@@ -1,0 +1,15 @@
+# Aplicación de escritorio (Windows) - Python 3.11 o superior
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+PySide6>=6.6
+pyqtgraph>=0.13.4
+PyOpenGL>=3.1.7
+paho-mqtt>=2.0
+dynamixel-sdk>=3.7.31
+pytest>=8.0
+pyflakes>=3.0          # revisión de errores en el editor de rutinas
+# trimesh>=4.0         # opcional: modelos GLB/3MF/PLY/STEP (STEP además: cascadio)
+opencv-python>=4.8    # visión de máquina (en la Raspberry Pi: sudo apt install python3-opencv)
+# v3.5 - gemelo físico con URDF: PyBullet es OPCIONAL y va aparte (scripts\instalar_pybullet.bat),
+# porque en Windows se compila: necesita las «Herramientas de compilación de C++» de Visual Studio.

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Si usa este software en un trabajo académico, cítelo así."
+title: "Delta Controller Robots"
+version: 5.0.0
+date-released: 2026-12-27
+type: software
+authors:
+  - given-names: "Jorge Nicolas"
+    family-names: "Garzón Acevedo"
+license: PolyForm-Noncommercial-1.0.0
+keywords: [robot delta, control de robots, robótica industrial, par calculado, MPC, simulación]

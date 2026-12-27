@@ -1,0 +1,22 @@
+﻿DELTA CONTROLLER ROBOTS - AVISO DE USO
+Copyright (c) 2026 Jorge Nicolas Garzón Acevedo (jngarzona@unal.edu.co)
+
+1. USO ACADEMICO Y NO COMERCIAL. Puede usar, estudiar, modificar y compartir
+   esta aplicacion para ensenanza, investigacion, trabajos de estudio y los
+   demas fines no comerciales que define la licencia PolyForm Noncommercial
+   1.0.0 (archivo LICENSE.md).
+
+2. USO INDUSTRIAL O COMERCIAL. NO esta permitido sin un acuerdo previo por
+   escrito. Si quiere usarla o mejorarla en una empresa, en una linea de
+   produccion o en un producto, escriba antes a: jngarzona@unal.edu.co
+
+3. AL COMPARTIRLA conserve este aviso, la licencia y la autoria, y cite el
+   proyecto (archivo CITATION.cff).
+
+4. SIN GARANTIA. Se entrega "tal cual". Un robot real puede causar lesiones:
+   use limites de par, paro de emergencia y una zona despejada. Los robots
+   industriales distintos del Delta solo se han probado en simulacion.
+
+Este resumen no reemplaza la licencia: el texto que vale es LICENSE.md.
+
+Required Notice: Copyright (c) 2026 Jorge Nicolas Garzón Acevedo (jngarzona@unal.edu.co)

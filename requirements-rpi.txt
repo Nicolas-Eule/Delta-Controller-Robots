@@ -1,0 +1,4 @@
+# Raspberry Pi 5 (Raspberry Pi OS Bookworm, Python 3.11) - sin interfaz gráfica
+numpy>=1.26
+paho-mqtt>=2.0
+dynamixel-sdk>=3.7.31
