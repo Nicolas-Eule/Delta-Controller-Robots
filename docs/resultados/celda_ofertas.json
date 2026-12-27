@@ -1,0 +1,393 @@
+{
+ "orden": {
+  "id": "demo",
+  "rutina": "circulo",
+  "parametros": {
+   "radio": 40,
+   "T": 2.5
+  },
+  "carga": 0.1,
+  "tolerancia_mm": 0.3
+ },
+ "ofertas": [
+  {
+   "id": "demo",
+   "robot": "delta",
+   "nombre": "Robot Delta",
+   "rutina": "circulo",
+   "origen": "simulación",
+   "viable": false,
+   "cinematica": "analitico",
+   "control": "ff",
+   "cinematica_nombre": "Analítico (cerrado)",
+   "control_nombre": "PID + prealimentación dinámica",
+   "error_max_mm": 1.2751836535013132,
+   "error_rms_mm": 0.8805257711104855,
+   "energia_J": null,
+   "computo_us": 227.29827996954555,
+   "duracion_s": 3.0,
+   "uso_par_vel": 0.16666666666666666,
+   "k_max": 6.0,
+   "razones": [
+    "El error máximo es 8.9 veces menor que con PID (1.28 frente a 11.35 mm)."
+   ],
+   "ranking": [
+    {
+     "cinematica": "analitico",
+     "control": "ff",
+     "error_max_mm": 1.2751836535013132
+    },
+    {
+     "cinematica": "rbf_nr",
+     "control": "ff",
+     "error_max_mm": 1.2751836536178276
+    },
+    {
+     "cinematica": "nr",
+     "control": "ff",
+     "error_max_mm": 1.2751836556218512
+    },
+    {
+     "cinematica": "lm",
+     "control": "ff",
+     "error_max_mm": 1.2751836571152522
+    },
+    {
+     "cinematica": "analitico",
+     "control": "smc",
+     "error_max_mm": 1.2909412432163365
+    }
+   ],
+   "motivo": "fuera de tolerancia",
+   "analisis_s": 5.360105254000018
+  },
+  {
+   "id": "demo",
+   "robot": "antropomorfico_6r",
+   "nombre": "Brazo antropomórfico 6R",
+   "rutina": "circulo",
+   "origen": "simulación",
+   "viable": false,
+   "cinematica": "analitica",
+   "control": "smc",
+   "cinematica_nombre": "Analítica (cerrada)",
+   "control_nombre": "Modos deslizantes",
+   "error_max_mm": 0.41133349770526456,
+   "error_rms_mm": 0.3225346506389612,
+   "energia_J": 17.52947378299418,
+   "computo_us": 428.01407332537383,
+   "duracion_s": 3.0,
+   "uso_par_vel": 0.16961026018491895,
+   "k_max": 5.306282762721829,
+   "razones": [
+    "El error máximo es 11.9 veces menor que con PID (0.41 frente a 4.90 mm).",
+    "La segunda opción es MPC (control predictivo): su error máximo es 29 % mayor y su cómputo es de 426 µs frente a 428 µs.",
+    "La gravedad es el 70 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (2 % del par): un modelo simple rinde casi igual que uno completo.",
+    "Ninguna opción cumple la tolerancia a esta velocidad."
+   ],
+   "ranking": [
+    {
+     "cinematica": "analitica",
+     "control": "smc",
+     "error_max_mm": 0.41133349770526456
+    },
+    {
+     "cinematica": "numerica",
+     "control": "smc",
+     "error_max_mm": 0.41133349770526456
+    },
+    {
+     "cinematica": "analitica",
+     "control": "mpc",
+     "error_max_mm": 0.5315664419613609
+    },
+    {
+     "cinematica": "numerica",
+     "control": "mpc",
+     "error_max_mm": 0.5315664419613609
+    },
+    {
+     "cinematica": "analitica",
+     "control": "ctc",
+     "error_max_mm": 0.5610380112372321
+    }
+   ],
+   "motivo": "fuera de tolerancia",
+   "analisis_s": 6.96368845500001
+  },
+  {
+   "id": "demo",
+   "robot": "scara",
+   "nombre": "SCARA 4 GDL",
+   "rutina": "circulo",
+   "origen": "simulación",
+   "viable": true,
+   "cinematica": "analitica",
+   "control": "smc",
+   "cinematica_nombre": "Analítica (cerrada)",
+   "control_nombre": "Modos deslizantes",
+   "error_max_mm": 0.23273102657097902,
+   "error_rms_mm": 0.19527495909526077,
+   "energia_J": 2.5893561413964283,
+   "computo_us": 461.43150368245125,
+   "duracion_s": 3.0,
+   "uso_par_vel": 0.07819248863654833,
+   "k_max": 5.7967036246563985,
+   "razones": [
+    "El error máximo es 5.1 veces menor que con PID (0.23 frente a 1.19 mm).",
+    "La segunda opción es Par calculado: su error máximo es 31 % mayor y su cómputo es de 252 µs frente a 461 µs.",
+    "La gravedad es el 48 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (5 % del par): un modelo simple rinde casi igual que uno completo."
+   ],
+   "ranking": [
+    {
+     "cinematica": "analitica",
+     "control": "smc",
+     "error_max_mm": 0.23273102657097902
+    },
+    {
+     "cinematica": "numerica",
+     "control": "smc",
+     "error_max_mm": 0.23273102657097902
+    },
+    {
+     "cinematica": "analitica",
+     "control": "ctc",
+     "error_max_mm": 0.30466139830267464
+    },
+    {
+     "cinematica": "numerica",
+     "control": "ctc",
+     "error_max_mm": 0.30466139830267464
+    },
+    {
+     "cinematica": "analitica",
+     "control": "ff",
+     "error_max_mm": 0.31554014484916487
+    }
+   ],
+   "analisis_s": 7.7248840060001385
+  },
+  {
+   "id": "demo",
+   "robot": "paletizador",
+   "nombre": "Paletizador con paralelogramo",
+   "rutina": "circulo",
+   "origen": "simulación",
+   "viable": true,
+   "cinematica": "analitica",
+   "control": "smc",
+   "cinematica_nombre": "Analítica (cerrada)",
+   "control_nombre": "Modos deslizantes",
+   "error_max_mm": 0.22119942212693877,
+   "error_rms_mm": 0.15852450437578508,
+   "energia_J": 111.62389044150683,
+   "computo_us": 284.2487919847563,
+   "duracion_s": 3.0,
+   "uso_par_vel": 0.16105746297557194,
+   "k_max": 4.640662676659781,
+   "razones": [
+    "El error máximo es 7.3 veces menor que con PID (0.22 frente a 1.61 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 26 % mayor y su cómputo es de 77 µs frente a 284 µs.",
+    "La gravedad es el 77 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (2 % del par): un modelo simple rinde casi igual que uno completo."
+   ],
+   "ranking": [
+    {
+     "cinematica": "analitica",
+     "control": "smc",
+     "error_max_mm": 0.22119942212693877
+    },
+    {
+     "cinematica": "analitica",
+     "control": "ff",
+     "error_max_mm": 0.278039121927758
+    },
+    {
+     "cinematica": "numerica",
+     "control": "smc",
+     "error_max_mm": 0.22119942212693877
+    },
+    {
+     "cinematica": "analitica",
+     "control": "ctc",
+     "error_max_mm": 0.29217244620463545
+    },
+    {
+     "cinematica": "numerica",
+     "control": "ff",
+     "error_max_mm": 0.278039121927758
+    }
+   ],
+   "analisis_s": 6.044887594000102
+  },
+  {
+   "id": "demo",
+   "robot": "cartesiano",
+   "nombre": "Cartesiano / pórtico 3 GDL",
+   "rutina": "circulo",
+   "origen": "simulación",
+   "viable": true,
+   "cinematica": "analitica",
+   "control": "smc",
+   "cinematica_nombre": "Analítica (cerrada)",
+   "control_nombre": "Modos deslizantes",
+   "error_max_mm": 0.2689821196455417,
+   "error_rms_mm": 0.24335329576654055,
+   "energia_J": 10.759813976966296,
+   "computo_us": 220.1670300408097,
+   "duracion_s": 3.0,
+   "uso_par_vel": 0.13166052631578948,
+   "k_max": 3.552343519052341,
+   "razones": [
+    "El error máximo es 8.3 veces menor que con PID (0.27 frente a 2.24 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 34 % mayor y su cómputo es de 32 µs frente a 220 µs.",
+    "La gravedad es el 61 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (0 % del par): un modelo simple rinde casi igual que uno completo."
+   ],
+   "ranking": [
+    {
+     "cinematica": "analitica",
+     "control": "smc",
+     "error_max_mm": 0.2689821196455417
+    },
+    {
+     "cinematica": "numerica",
+     "control": "smc",
+     "error_max_mm": 0.2689821196455417
+    },
+    {
+     "cinematica": "analitica",
+     "control": "ff",
+     "error_max_mm": 0.35984564802297364
+    },
+    {
+     "cinematica": "numerica",
+     "control": "ff",
+     "error_max_mm": 0.35984564802297364
+    },
+    {
+     "cinematica": "analitica",
+     "control": "ctc",
+     "error_max_mm": 0.3598456480229894
+    }
+   ],
+   "analisis_s": 4.9810901129999365
+  },
+  {
+   "id": "demo",
+   "robot": "cilindrico",
+   "nombre": "Cilíndrico 4 GDL",
+   "rutina": "circulo",
+   "origen": "simulación",
+   "viable": false,
+   "cinematica": "analitica",
+   "control": "smc",
+   "cinematica_nombre": "Analítica (cerrada)",
+   "control_nombre": "Modos deslizantes",
+   "error_max_mm": 0.3079216472645465,
+   "error_rms_mm": 0.2769589075870575,
+   "energia_J": 4.9583371999109085,
+   "computo_us": 231.85897780188955,
+   "duracion_s": 3.0,
+   "uso_par_vel": 0.1659525,
+   "k_max": 5.063876766335028,
+   "razones": [
+    "El error máximo es 8.6 veces menor que con PID (0.31 frente a 2.66 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 34 % mayor y su cómputo es de 32 µs frente a 232 µs.",
+    "La gravedad es el 72 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (0 % del par): un modelo simple rinde casi igual que uno completo.",
+    "Ninguna opción cumple la tolerancia a esta velocidad."
+   ],
+   "ranking": [
+    {
+     "cinematica": "analitica",
+     "control": "smc",
+     "error_max_mm": 0.3079216472645465
+    },
+    {
+     "cinematica": "numerica",
+     "control": "smc",
+     "error_max_mm": 0.3079216472645465
+    },
+    {
+     "cinematica": "analitica",
+     "control": "ff",
+     "error_max_mm": 0.41173471550868423
+    },
+    {
+     "cinematica": "numerica",
+     "control": "ff",
+     "error_max_mm": 0.41173471550868423
+    },
+    {
+     "cinematica": "analitica",
+     "control": "ctc",
+     "error_max_mm": 0.4125901300619736
+    }
+   ],
+   "motivo": "fuera de tolerancia",
+   "analisis_s": 5.124214594000023
+  },
+  {
+   "id": "demo",
+   "robot": "polar",
+   "nombre": "Polar (esférico) 3 GDL",
+   "rutina": "circulo",
+   "origen": "simulación",
+   "viable": false,
+   "cinematica": "analitica",
+   "control": "smc",
+   "cinematica_nombre": "Analítica (cerrada)",
+   "control_nombre": "Modos deslizantes",
+   "error_max_mm": 0.3759856369427586,
+   "error_rms_mm": 0.2972663372061896,
+   "energia_J": 10.406415599003157,
+   "computo_us": 223.95764168131313,
+   "duracion_s": 3.0,
+   "uso_par_vel": 0.21128450044543304,
+   "k_max": 4.94315741836189,
+   "razones": [
+    "El error máximo es 7.4 veces menor que con PID (0.38 frente a 2.78 mm).",
+    "La segunda opción es Par calculado: su error máximo es 34 % mayor y su cómputo es de 217 µs frente a 224 µs.",
+    "La gravedad es el 75 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (0 % del par): un modelo simple rinde casi igual que uno completo.",
+    "Ninguna opción cumple la tolerancia a esta velocidad."
+   ],
+   "ranking": [
+    {
+     "cinematica": "analitica",
+     "control": "smc",
+     "error_max_mm": 0.3759856369427586
+    },
+    {
+     "cinematica": "numerica",
+     "control": "smc",
+     "error_max_mm": 0.3759856369427586
+    },
+    {
+     "cinematica": "analitica",
+     "control": "ctc",
+     "error_max_mm": 0.5047506337904444
+    },
+    {
+     "cinematica": "numerica",
+     "control": "ctc",
+     "error_max_mm": 0.5047506337904444
+    },
+    {
+     "cinematica": "analitica",
+     "control": "ff",
+     "error_max_mm": 0.5113495071306491
+    }
+   ],
+   "motivo": "fuera de tolerancia",
+   "analisis_s": 4.858524346999957
+  }
+ ],
+ "asignacion": {
+  "tiempo": "scara",
+  "precision": "paletizador"
+ }
+}

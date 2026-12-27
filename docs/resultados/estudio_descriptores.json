@@ -1,0 +1,1069 @@
+{
+ "delta": {
+  "pick_place": {
+   "inercia": 0.5954520185170419,
+   "acople": 0.15741629861013323,
+   "coriolis": 0.0065253251526260206,
+   "gravedad": 0.09206302272491228,
+   "friccion": 0.14854333499528666,
+   "var_inercia": 0.11738844394644765,
+   "uso_par": 0.36778974273092824,
+   "uso_vel": null,
+   "razones": [],
+   "duracion": 0.8,
+   "carga": 0.0
+  },
+  "circulo": {
+   "inercia": 0.09466462937093843,
+   "acople": 0.013664789173107346,
+   "coriolis": 0.004180548140782567,
+   "gravedad": 0.4634889651463387,
+   "friccion": 0.424001068168833,
+   "var_inercia": 0.05489944348557341,
+   "uso_par": 0.049839640013846775,
+   "uso_vel": null,
+   "razones": [],
+   "duracion": 2.5,
+   "carga": 0.0
+  },
+  "helice": {
+   "inercia": 0.14497083617676307,
+   "acople": 0.023102670733032855,
+   "coriolis": 0.007087326866067469,
+   "gravedad": 0.4092559647004965,
+   "friccion": 0.4155832015236402,
+   "var_inercia": 0.15179924704937608,
+   "uso_par": 0.059523970687701176,
+   "uso_vel": null,
+   "razones": [],
+   "duracion": 3.5,
+   "carga": 0.0
+  },
+  "ocho": {
+   "inercia": 0.09921055537887634,
+   "acople": 0.015367302911585013,
+   "coriolis": 0.0032551218674376804,
+   "gravedad": 0.46634095250004026,
+   "friccion": 0.41582606734206073,
+   "var_inercia": 0.05365197815099787,
+   "uso_par": 0.053385709211418955,
+   "uso_vel": null,
+   "razones": [],
+   "duracion": 2.5,
+   "carga": 0.0
+  },
+  "cuadrado": {
+   "inercia": 0.15448865966835398,
+   "acople": 0.027681289709483557,
+   "coriolis": 0.006599311355106334,
+   "gravedad": 0.40741347209026896,
+   "friccion": 0.4038172671767871,
+   "var_inercia": 0.07893372900821016,
+   "uso_par": 0.0599602485480627,
+   "uso_vel": null,
+   "razones": [],
+   "duracion": 2.4,
+   "carga": 0.0
+  }
+ },
+ "antropomorfico_6r": {
+  "pick_place": {
+   "inercia": 0.3559477949552027,
+   "acople": 0.1327267450343118,
+   "coriolis": 0.026727503795706178,
+   "gravedad": 0.3680909265432596,
+   "friccion": 0.11650702967151974,
+   "var_inercia": 0.13672866988211996,
+   "uso_par": 0.6100886113454821,
+   "uso_vel": 0.5754912290547327,
+   "kappa": 2.4756252783498818,
+   "razones": [
+    "El error máximo es 11.8 veces menor que con PID (1.00 frente a 11.86 mm).",
+    "La segunda opción es Par calculado: su error máximo es 11 % mayor y su cómputo es de 386 µs frente a 404 µs.",
+    "La gravedad es el 37 % del par: conviene un control que la conozca.",
+    "El 16 % del par viene del acople entre ejes, que un PID por eje no ve.",
+    "Ninguna opción cumple la tolerancia a esta velocidad."
+   ],
+   "fallos": {},
+   "duracion": 1.6,
+   "carga": 1.0
+  },
+  "paletizado": {
+   "inercia": 0.2270719376707211,
+   "acople": 0.08716175942181596,
+   "coriolis": 0.0216619743874541,
+   "gravedad": 0.5178252556807954,
+   "friccion": 0.14627907283921346,
+   "var_inercia": 0.44898965261587276,
+   "uso_par": 0.3297050740276026,
+   "uso_vel": 0.5261427668663717,
+   "kappa": 2.479065822202434,
+   "razones": [
+    "El error máximo es 12.7 veces menor que con PID (0.71 frente a 9.01 mm).",
+    "La segunda opción es Par calculado: su error máximo es 21 % mayor y su cómputo es de 387 µs frente a 397 µs.",
+    "La gravedad es el 52 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (11 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 45 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 9.6,
+   "carga": 1.0
+  },
+  "soldadura": {
+   "inercia": 0.2217968554638539,
+   "acople": 0.09816346536342546,
+   "coriolis": 0.001234810836837948,
+   "gravedad": 0.5186465979414093,
+   "friccion": 0.16015827039447325,
+   "var_inercia": 0.09466097366768689,
+   "uso_par": 0.19998594825097768,
+   "uso_vel": 0.12454943289991899,
+   "kappa": 2.908683268875371,
+   "razones": [
+    "El error máximo es 11.5 veces menor que con PID (0.40 frente a 4.60 mm).",
+    "La segunda opción es Modos deslizantes: su error máximo es 21 % menor y su cómputo es de 610 µs frente a 586 µs.",
+    "La gravedad es el 52 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (10 % del par): un modelo simple rinde casi igual que uno completo."
+   ],
+   "fallos": {},
+   "duracion": 6.0,
+   "carga": 1.0
+  },
+  "pintura": {
+   "inercia": 0.1236907246262897,
+   "acople": 0.05298878748846282,
+   "coriolis": 0.013516971670636395,
+   "gravedad": 0.6346688120532975,
+   "friccion": 0.17513470416131358,
+   "var_inercia": 0.8127761080519693,
+   "uso_par": 0.220751059338416,
+   "uso_vel": 0.3922001632053423,
+   "kappa": 2.4709599713907546,
+   "razones": [
+    "El error máximo es 10.4 veces menor que con PID (0.34 frente a 3.48 mm).",
+    "La segunda opción es Par calculado: su error máximo es 30 % mayor y su cómputo es de 399 µs frente a 405 µs.",
+    "La gravedad es el 63 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (7 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 81 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 4.998,
+   "carga": 1.0
+  },
+  "circulo": {
+   "inercia": 0.12417664318499637,
+   "acople": 0.05654998247014706,
+   "coriolis": 0.009226191156862346,
+   "gravedad": 0.6454843488889979,
+   "friccion": 0.16456283429899637,
+   "var_inercia": 0.62824106226734,
+   "uso_par": 0.2108909943019008,
+   "uso_vel": 0.3147016292773305,
+   "kappa": 2.4902673982990855,
+   "razones": [
+    "El error máximo es 16.5 veces menor que con PID (0.31 frente a 5.09 mm).",
+    "La segunda opción es Par calculado: su error máximo es 31 % mayor y su cómputo es de 412 µs frente a 420 µs.",
+    "La gravedad es el 65 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (7 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 63 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 3.0,
+   "carga": 1.0
+  },
+  "cuadrado": {
+   "inercia": 0.11191250375866034,
+   "acople": 0.047881220185108514,
+   "coriolis": 0.008755429360863997,
+   "gravedad": 0.6549068494494075,
+   "friccion": 0.17654399724595965,
+   "var_inercia": 0.6591959307890134,
+   "uso_par": 0.22052969439618378,
+   "uso_vel": 0.30270486275942465,
+   "kappa": 2.599172472585971,
+   "razones": [
+    "El error máximo es 14.4 veces menor que con PID (0.33 frente a 4.77 mm).",
+    "La segunda opción es Par calculado: su error máximo es 39 % mayor y su cómputo es de 671 µs frente a 692 µs.",
+    "La gravedad es el 65 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (6 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 66 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 4.4,
+   "carga": 1.0
+  },
+  "helice": {
+   "inercia": 0.12648415276801944,
+   "acople": 0.05682247087294845,
+   "coriolis": 0.008364489446435364,
+   "gravedad": 0.6411101378806805,
+   "friccion": 0.16721874903191622,
+   "var_inercia": 0.5253711915999013,
+   "uso_par": 0.22574644123826684,
+   "uso_vel": 0.32683469694132705,
+   "kappa": 2.4932718623794843,
+   "razones": [
+    "El error máximo es 13.7 veces menor que con PID (0.35 frente a 4.84 mm).",
+    "La segunda opción es Par calculado: su error máximo es 31 % mayor y su cómputo es de 406 µs frente a 478 µs.",
+    "La gravedad es el 64 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (7 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 53 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 4.5,
+   "carga": 1.0
+  },
+  "ocho": {
+   "inercia": 0.0941449295360657,
+   "acople": 0.0380899055757978,
+   "coriolis": 0.009789203978140901,
+   "gravedad": 0.6681673493628564,
+   "friccion": 0.18980861154713927,
+   "var_inercia": 0.8348149404214136,
+   "uso_par": 0.22790747032932224,
+   "uso_vel": 0.3409437643057679,
+   "kappa": 2.467688999170774,
+   "razones": [
+    "El error máximo es 14.6 veces menor que con PID (0.29 frente a 4.22 mm).",
+    "La segunda opción es Par calculado: su error máximo es 35 % mayor y su cómputo es de 689 µs frente a 693 µs.",
+    "La gravedad es el 67 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (5 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 83 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 3.5,
+   "carga": 1.0
+  }
+ },
+ "scara": {
+  "pick_place": {
+   "inercia": 0.4356765002017494,
+   "acople": 0.10921533738419784,
+   "coriolis": 0.05906581316603264,
+   "gravedad": 0.24408339988399294,
+   "friccion": 0.1519589493640272,
+   "var_inercia": 0.06687566224896302,
+   "uso_par": 0.39287519888114764,
+   "uso_vel": 0.6742162861251426,
+   "kappa": 5.036828951173035,
+   "razones": [
+    "El error máximo es 9.2 veces menor que con PID (0.95 frente a 8.73 mm).",
+    "La segunda opción es Par calculado: su error máximo es 0 % menor y su cómputo es de 516 µs frente a 107 µs.",
+    "El 17 % del par viene del acople entre ejes, que un PID por eje no ve."
+   ],
+   "fallos": {},
+   "duracion": 1.6,
+   "carga": 1.0
+  },
+  "paletizado": {
+   "inercia": 0.31456660478297604,
+   "acople": 0.08940182945001135,
+   "coriolis": 0.041829356246389136,
+   "gravedad": 0.345528885034301,
+   "friccion": 0.20867332448632242,
+   "var_inercia": 0.2496381657437401,
+   "uso_par": 0.21913532956049178,
+   "uso_vel": 0.5397087576206491,
+   "kappa": 5.071721543722558,
+   "razones": [
+    "El error máximo es 7.7 veces menor que con PID (0.81 frente a 6.26 mm).",
+    "La segunda opción es Par calculado: su error máximo es 24 % mayor y su cómputo es de 256 µs frente a 261 µs.",
+    "Los ejes están casi desacoplados (13 % del par): un modelo simple rinde casi igual que uno completo."
+   ],
+   "fallos": {},
+   "duracion": 9.6,
+   "carga": 1.0
+  },
+  "soldadura": {
+   "inercia": 0.34042297362675217,
+   "acople": 0.1007952105689218,
+   "coriolis": 0.002195411445621359,
+   "gravedad": 0.40288073144028974,
+   "friccion": 0.1537056729184149,
+   "var_inercia": 0.06748104044216174,
+   "uso_par": 0.08858601402637291,
+   "uso_vel": 0.05603412154451031,
+   "kappa": 4.8072669371106205,
+   "razones": [
+    "El error máximo es 7.6 veces menor que con PID (0.23 frente a 1.78 mm).",
+    "La segunda opción es Par calculado: su error máximo es 3 % menor y su cómputo es de 435 µs frente a 98 µs.",
+    "La gravedad es el 40 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (10 % del par): un modelo simple rinde casi igual que uno completo."
+   ],
+   "fallos": {},
+   "duracion": 6.0,
+   "carga": 1.0
+  },
+  "pintura": {
+   "inercia": 0.23728900695630128,
+   "acople": 0.08285351763292564,
+   "coriolis": 0.033519082497196734,
+   "gravedad": 0.455662007541002,
+   "friccion": 0.19067638537257436,
+   "var_inercia": 0.590360171342053,
+   "uso_par": 0.082404,
+   "uso_vel": 0.21966503887031824,
+   "kappa": 4.978676531594035,
+   "razones": [
+    "El error máximo es 6.2 veces menor que con PID (0.32 frente a 1.99 mm).",
+    "La segunda opción es Modos deslizantes: su error máximo es 24 % menor y su cómputo es de 473 µs frente a 92 µs.",
+    "La gravedad es el 46 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (12 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 59 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 4.998,
+   "carga": 1.0
+  },
+  "circulo": {
+   "inercia": 0.22657710101830406,
+   "acople": 0.06893074559359046,
+   "coriolis": 0.02009254836924082,
+   "gravedad": 0.48388399858551245,
+   "friccion": 0.20051560643335226,
+   "var_inercia": 0.45903594369591083,
+   "uso_par": 0.082404,
+   "uso_vel": 0.15956239509003103,
+   "kappa": 4.635863640548305,
+   "razones": [
+    "El error máximo es 6.3 veces menor que con PID (0.30 frente a 1.86 mm).",
+    "La segunda opción es Modos deslizantes: su error máximo es 14 % menor y su cómputo es de 445 µs frente a 100 µs.",
+    "La gravedad es el 48 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (9 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 46 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 3.0,
+   "carga": 1.0
+  },
+  "cuadrado": {
+   "inercia": 0.23205219899792665,
+   "acople": 0.06577009735856369,
+   "coriolis": 0.02141303598655826,
+   "gravedad": 0.4845498051846906,
+   "friccion": 0.19621486247226086,
+   "var_inercia": 0.4819877408807063,
+   "uso_par": 0.14260316453668356,
+   "uso_vel": 0.20739504669262587,
+   "kappa": 5.772566158198253,
+   "razones": [
+    "El error máximo es 6.6 veces menor que con PID (0.32 frente a 2.08 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 15 % mayor y su cómputo es de 92 µs frente a 322 µs.",
+    "La gravedad es el 48 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (9 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 48 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 4.4,
+   "carga": 1.0
+  },
+  "helice": {
+   "inercia": 0.21491092586126634,
+   "acople": 0.0658260659897561,
+   "coriolis": 0.016728935689313797,
+   "gravedad": 0.4672521794467562,
+   "friccion": 0.23528189301290764,
+   "var_inercia": 0.328715987356601,
+   "uso_par": 0.109997297162275,
+   "uso_vel": 0.1337827740930699,
+   "kappa": 4.89463579180812,
+   "razones": [
+    "El error máximo es 3.1 veces menor que con PID (0.45 frente a 1.37 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 30 % mayor y su cómputo es de 60 µs frente a 261 µs.",
+    "La gravedad es el 47 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (8 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 33 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 4.5,
+   "carga": 1.0
+  },
+  "ocho": {
+   "inercia": 0.18699283934056551,
+   "acople": 0.06157958900046379,
+   "coriolis": 0.018788197811012954,
+   "gravedad": 0.5231318051073235,
+   "friccion": 0.20950756874063425,
+   "var_inercia": 0.6004985623208323,
+   "uso_par": 0.082404,
+   "uso_vel": 0.14062707916931882,
+   "kappa": 4.807266937110621,
+   "razones": [
+    "El error máximo es 7.4 veces menor que con PID (0.24 frente a 1.76 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 28 % mayor y su cómputo es de 58 µs frente a 265 µs.",
+    "La gravedad es el 52 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (8 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 60 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 3.5,
+   "carga": 1.0
+  }
+ },
+ "paletizador": {
+  "pick_place": {
+   "inercia": 0.5671226210250222,
+   "acople": 0.08835089928742776,
+   "coriolis": 0.0371629016516516,
+   "gravedad": 0.2597769062467974,
+   "friccion": 0.04758667178910102,
+   "var_inercia": 0.15379265942092957,
+   "uso_par": 0.8974707472999175,
+   "uso_vel": 0.6317011855626788,
+   "kappa": 1.919400287698139,
+   "razones": [
+    "El error máximo es 5.9 veces menor que con PID (1.36 frente a 7.97 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 8 % mayor y su cómputo es de 65 µs frente a 274 µs.",
+    "Los ejes están casi desacoplados (13 % del par): un modelo simple rinde casi igual que uno completo.",
+    "Ninguna opción cumple la tolerancia a esta velocidad."
+   ],
+   "fallos": {},
+   "duracion": 3.148,
+   "carga": 20.0
+  },
+  "paletizado": {
+   "inercia": 0.39708325843465886,
+   "acople": 0.06332737687312429,
+   "coriolis": 0.033677200805681394,
+   "gravedad": 0.4395703506877835,
+   "friccion": 0.06634181319875194,
+   "var_inercia": 0.5156773056745789,
+   "uso_par": 0.43819289924103083,
+   "uso_vel": 0.6034879419848607,
+   "kappa": 1.9145792930238668,
+   "razones": [
+    "El error máximo es 4.6 veces menor que con PID (0.69 frente a 3.19 mm).",
+    "La segunda opción es Modos deslizantes: su error máximo es 13 % menor y su cómputo es de 271 µs frente a 49 µs.",
+    "La gravedad es el 44 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (10 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 52 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 18.88,
+   "carga": 20.0
+  },
+  "soldadura": {
+   "inercia": 0.5235904729395097,
+   "acople": 0.11572551723242872,
+   "coriolis": 0.0051360385393518886,
+   "gravedad": 0.30783471988847194,
+   "friccion": 0.04771325140023774,
+   "var_inercia": 0.1039447973810208,
+   "uso_par": 0.6262246258593174,
+   "uso_vel": 0.20756707014801815,
+   "kappa": 1.9614016271426056,
+   "razones": [
+    "El error máximo es 10.4 veces menor que con PID (0.64 frente a 6.66 mm).",
+    "La segunda opción es Par calculado: su error máximo es 3 % mayor y su cómputo es de 279 µs frente a 61 µs.",
+    "Los ejes están casi desacoplados (12 % del par): un modelo simple rinde casi igual que uno completo."
+   ],
+   "fallos": {},
+   "duracion": 6.0,
+   "carga": 20.0
+  },
+  "pintura": {
+   "inercia": 0.19120631600157023,
+   "acople": 0.023379306138070866,
+   "coriolis": 0.027893596657766143,
+   "gravedad": 0.6616921049453561,
+   "friccion": 0.09582867625723662,
+   "var_inercia": 1.0248209554243295,
+   "uso_par": 0.2464697372691855,
+   "uso_vel": 0.38325352226186704,
+   "kappa": 1.9287365041742501,
+   "razones": [
+    "El error máximo es 5.4 veces menor que con PID (0.25 frente a 1.33 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 26 % mayor y su cómputo es de 48 µs frente a 257 µs.",
+    "La gravedad es el 66 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (5 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 102 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 9.836,
+   "carga": 20.0
+  },
+  "circulo": {
+   "inercia": 0.23493218491870033,
+   "acople": 0.04413742072743008,
+   "coriolis": 0.018889047123594266,
+   "gravedad": 0.6201540961331575,
+   "friccion": 0.0818872510971178,
+   "var_inercia": 0.7843985050130335,
+   "uso_par": 0.4532358341301969,
+   "uso_vel": 0.4430006579643593,
+   "kappa": 2.3720079695471084,
+   "razones": [
+    "El error máximo es 7.9 veces menor que con PID (0.52 frente a 4.12 mm).",
+    "La segunda opción es Modos deslizantes: su error máximo es 7 % menor y su cómputo es de 314 µs frente a 78 µs.",
+    "La gravedad es el 62 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (6 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 78 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 5.42,
+   "carga": 20.0
+  },
+  "cuadrado": {
+   "inercia": 0.297240674079457,
+   "acople": 0.054977683351953265,
+   "coriolis": 0.03406977688535785,
+   "gravedad": 0.5406874619157299,
+   "friccion": 0.07302440376750208,
+   "var_inercia": 0.8237913404381305,
+   "uso_par": 0.6184909096588563,
+   "uso_vel": 0.5354978125916627,
+   "kappa": 1.8688476532031693,
+   "razones": [
+    "El error máximo es 8.5 veces menor que con PID (0.94 frente a 7.95 mm).",
+    "La segunda opción es Par calculado: su error máximo es 8 % mayor y su cómputo es de 408 µs frente a 255 µs.",
+    "La gravedad es el 54 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (9 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 82 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 8.272,
+   "carga": 20.0
+  },
+  "helice": {
+   "inercia": 0.23518165120336537,
+   "acople": 0.044616303379660376,
+   "coriolis": 0.01858815799120601,
+   "gravedad": 0.6168998402820748,
+   "friccion": 0.08471404714369343,
+   "var_inercia": 0.6376104236777638,
+   "uso_par": 0.5104517201301789,
+   "uso_vel": 0.5472477442598976,
+   "kappa": 1.8986186558938907,
+   "razones": [
+    "El error máximo es 9.1 veces menor que con PID (0.38 frente a 3.42 mm).",
+    "La segunda opción es Modos deslizantes: su error máximo es 3 % menor y su cómputo es de 257 µs frente a 51 µs.",
+    "La gravedad es el 62 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (6 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 64 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 8.370000000000001,
+   "carga": 20.0
+  },
+  "ocho": {
+   "inercia": 0.158518485011385,
+   "acople": 0.021145627608631017,
+   "coriolis": 0.02073391495794073,
+   "gravedad": 0.697905347945535,
+   "friccion": 0.1016966244765082,
+   "var_inercia": 1.0578349502237199,
+   "uso_par": 0.2358212759182266,
+   "uso_vel": 0.2612948331897219,
+   "kappa": 1.961698375476515,
+   "razones": [
+    "El error máximo es 6.8 veces menor que con PID (0.21 frente a 1.43 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 30 % mayor y su cómputo es de 56 µs frente a 329 µs.",
+    "La gravedad es el 70 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (4 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 106 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 6.890000000000001,
+   "carga": 20.0
+  }
+ },
+ "cartesiano": {
+  "pick_place": {
+   "inercia": 0.4970062321766141,
+   "acople": 0.0,
+   "coriolis": 0.0,
+   "gravedad": 0.3424171056464901,
+   "friccion": 0.16057666217689576,
+   "var_inercia": 0.0,
+   "uso_par": 0.7923635835863692,
+   "uso_vel": 0.7280208045687871,
+   "kappa": 1.0,
+   "razones": [
+    "El error máximo es 7.9 veces menor que con PID (1.11 frente a 8.76 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 1 % mayor y su cómputo es de 31 µs frente a 219 µs.",
+    "Los ejes están casi desacoplados (0 % del par): un modelo simple rinde casi igual que uno completo.",
+    "Ninguna opción cumple la tolerancia a esta velocidad."
+   ],
+   "fallos": {},
+   "duracion": 1.788,
+   "carga": 2.6666666666666665
+  },
+  "paletizado": {
+   "inercia": 0.3505244288948232,
+   "acople": 0.0,
+   "coriolis": 0.0,
+   "gravedad": 0.4680224276402728,
+   "friccion": 0.18145314346490393,
+   "var_inercia": 0.0,
+   "uso_par": 0.4231562474763795,
+   "uso_vel": 0.5829565870989554,
+   "kappa": 1.0,
+   "razones": [
+    "El error máximo es 6.8 veces menor que con PID (0.85 frente a 5.83 mm).",
+    "La segunda opción es Modos deslizantes: su error máximo es 16 % menor y su cómputo es de 218 µs frente a 31 µs.",
+    "La gravedad es el 47 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (0 % del par): un modelo simple rinde casi igual que uno completo."
+   ],
+   "fallos": {},
+   "duracion": 10.704,
+   "carga": 2.6666666666666665
+  },
+  "soldadura": {
+   "inercia": 0.4314234466566241,
+   "acople": 0.0,
+   "coriolis": 0.0,
+   "gravedad": 0.44724115927948466,
+   "friccion": 0.12133539406389122,
+   "var_inercia": 0.0,
+   "uso_par": 0.30784520381453007,
+   "uso_vel": 0.09182967243918773,
+   "kappa": 1.0,
+   "razones": [
+    "El error máximo es 8.9 veces menor que con PID (0.29 frente a 2.58 mm).",
+    "La segunda opción es Modos deslizantes: su error máximo es 19 % menor y su cómputo es de 217 µs frente a 31 µs.",
+    "La gravedad es el 45 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (0 % del par): un modelo simple rinde casi igual que uno completo."
+   ],
+   "fallos": {},
+   "duracion": 6.0,
+   "carga": 2.6666666666666665
+  },
+  "pintura": {
+   "inercia": 0.2388492965189813,
+   "acople": 0.0,
+   "coriolis": 0.0,
+   "gravedad": 0.5780578837644075,
+   "friccion": 0.1830928197166113,
+   "var_inercia": 0.0,
+   "uso_par": 0.19792105263157894,
+   "uso_vel": 0.32952362616916103,
+   "kappa": 1.0,
+   "razones": [
+    "El error máximo es 9.4 veces menor que con PID (0.28 frente a 2.65 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 28 % mayor y su cómputo es de 38 µs frente a 290 µs.",
+    "La gravedad es el 58 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (0 % del par): un modelo simple rinde casi igual que uno completo."
+   ],
+   "fallos": {},
+   "duracion": 5.594,
+   "carga": 2.6666666666666665
+  },
+  "circulo": {
+   "inercia": 0.23843899223894538,
+   "acople": 0.0,
+   "coriolis": 0.0,
+   "gravedad": 0.5815588600412217,
+   "friccion": 0.1800021477198329,
+   "var_inercia": 0.0,
+   "uso_par": 0.22065763024901028,
+   "uso_vel": 0.2337463766799191,
+   "kappa": 1.0,
+   "razones": [
+    "El error máximo es 10.8 veces menor que con PID (0.25 frente a 2.72 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 29 % mayor y su cómputo es de 31 µs frente a 218 µs.",
+    "La gravedad es el 58 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (0 % del par): un modelo simple rinde casi igual que uno completo."
+   ],
+   "fallos": {},
+   "duracion": 3.3000000000000003,
+   "carga": 2.6666666666666665
+  },
+  "cuadrado": {
+   "inercia": 0.25117393076364597,
+   "acople": 0.0,
+   "coriolis": 0.0,
+   "gravedad": 0.5928797075617969,
+   "friccion": 0.15594636167455714,
+   "var_inercia": 0.0,
+   "uso_par": 0.3237697132501072,
+   "uso_vel": 0.2603993060763867,
+   "kappa": 1.0,
+   "razones": [
+    "El error máximo es 8.1 veces menor que con PID (0.41 frente a 3.33 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 15 % mayor y su cómputo es de 31 µs frente a 218 µs.",
+    "La gravedad es el 59 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (0 % del par): un modelo simple rinde casi igual que uno completo."
+   ],
+   "fallos": {},
+   "duracion": 4.872,
+   "carga": 2.6666666666666665
+  },
+  "helice": {
+   "inercia": 0.23517725754390903,
+   "acople": 0.0,
+   "coriolis": 0.0,
+   "gravedad": 0.5732208958635974,
+   "friccion": 0.19160184659249363,
+   "var_inercia": 0.0,
+   "uso_par": 0.22769570667555117,
+   "uso_vel": 0.21962303436971123,
+   "kappa": 1.0,
+   "razones": [
+    "El error máximo es 6.2 veces menor que con PID (0.36 frente a 2.26 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 34 % mayor y su cómputo es de 47 µs frente a 337 µs.",
+    "La gravedad es el 57 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (0 % del par): un modelo simple rinde casi igual que uno completo."
+   ],
+   "fallos": {},
+   "duracion": 4.97,
+   "carga": 2.6666666666666665
+  },
+  "ocho": {
+   "inercia": 0.19692658408279184,
+   "acople": 0.0,
+   "coriolis": 0.0,
+   "gravedad": 0.6115640294110886,
+   "friccion": 0.19150938650611948,
+   "var_inercia": 0.0,
+   "uso_par": 0.19792105263157894,
+   "uso_vel": 0.2092361695426068,
+   "kappa": 1.0,
+   "razones": [
+    "El error máximo es 9.0 veces menor que con PID (0.28 frente a 2.55 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 26 % mayor y su cómputo es de 31 µs frente a 218 µs.",
+    "La gravedad es el 61 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (0 % del par): un modelo simple rinde casi igual que uno completo."
+   ],
+   "fallos": {},
+   "duracion": 3.91,
+   "carga": 2.6666666666666665
+  }
+ },
+ "cilindrico": {
+  "pick_place": {
+   "inercia": 0.4945742907310395,
+   "acople": 0.001484038515195718,
+   "coriolis": 0.04977973745576604,
+   "gravedad": 0.3319268254550079,
+   "friccion": 0.12223510784299076,
+   "var_inercia": 0.08913598454888372,
+   "uso_par": 0.7382098965459348,
+   "uso_vel": 0.7257884053910462,
+   "kappa": 1.6143606509811108,
+   "razones": [
+    "El error máximo es 7.7 veces menor que con PID (1.18 frente a 9.05 mm).",
+    "La segunda opción es Par calculado: su error máximo es 3 % mayor y su cómputo es de 222 µs frente a 229 µs.",
+    "Los ejes están casi desacoplados (5 % del par): un modelo simple rinde casi igual que uno completo.",
+    "Ninguna opción cumple la tolerancia a esta velocidad."
+   ],
+   "fallos": {},
+   "duracion": 1.928,
+   "carga": 2.0
+  },
+  "paletizado": {
+   "inercia": 0.3489458946154877,
+   "acople": 0.0012446498491688288,
+   "coriolis": 0.03847398048970592,
+   "gravedad": 0.46450003068564094,
+   "friccion": 0.1468354443599966,
+   "var_inercia": 0.3404374922389959,
+   "uso_par": 0.3881052809116427,
+   "uso_vel": 0.6068612346198204,
+   "kappa": 1.6008218808366534,
+   "razones": [
+    "El error máximo es 6.6 veces menor que con PID (0.87 frente a 5.75 mm).",
+    "La segunda opción es Modos deslizantes: su error máximo es 17 % menor y su cómputo es de 228 µs frente a 32 µs.",
+    "La gravedad es el 46 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (4 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 34 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 11.568,
+   "carga": 2.0
+  },
+  "soldadura": {
+   "inercia": 0.3389052899916561,
+   "acople": 0.00033080792490686883,
+   "coriolis": 0.0025945502884804393,
+   "gravedad": 0.5119786729450408,
+   "friccion": 0.14619067884991577,
+   "var_inercia": 0.08982434793711036,
+   "uso_par": 0.20666145322628743,
+   "uso_vel": 0.11822423688969098,
+   "kappa": 1.7241379310344833,
+   "razones": [
+    "El error máximo es 7.1 veces menor que con PID (0.37 frente a 2.65 mm).",
+    "La segunda opción es Modos deslizantes: su error máximo es 20 % menor y su cómputo es de 228 µs frente a 32 µs.",
+    "La gravedad es el 51 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (0 % del par): un modelo simple rinde casi igual que uno completo."
+   ],
+   "fallos": {},
+   "duracion": 6.0,
+   "carga": 2.0
+  },
+  "pintura": {
+   "inercia": 0.21492104099430073,
+   "acople": 0.00091584329614374,
+   "coriolis": 0.025090529820648452,
+   "gravedad": 0.5824648761827381,
+   "friccion": 0.17660770970616893,
+   "var_inercia": 0.8305622668503361,
+   "uso_par": 0.18148499999999998,
+   "uso_vel": 0.45242870132648616,
+   "kappa": 1.6395135116474209,
+   "razones": [
+    "El error máximo es 8.2 veces menor que con PID (0.33 frente a 2.69 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 28 % mayor y su cómputo es de 32 µs frente a 229 µs.",
+    "La gravedad es el 58 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (3 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 83 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 6.0200000000000005,
+   "carga": 2.0
+  },
+  "circulo": {
+   "inercia": 0.19194317383527548,
+   "acople": 0.0006866750078605161,
+   "coriolis": 0.01543912799241881,
+   "gravedad": 0.6036259146260038,
+   "friccion": 0.18830510853844132,
+   "var_inercia": 0.6368174280419583,
+   "uso_par": 0.18148499999999998,
+   "uso_vel": 0.31145071556730264,
+   "kappa": 1.916195923761033,
+   "razones": [
+    "El error máximo es 8.3 veces menor que con PID (0.36 frente a 2.94 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 24 % mayor y su cómputo es de 41 µs frente a 282 µs.",
+    "La gravedad es el 60 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (2 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 64 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 3.5100000000000002,
+   "carga": 2.0
+  },
+  "cuadrado": {
+   "inercia": 0.20969690075183117,
+   "acople": 0.0009256201622104796,
+   "coriolis": 0.018238743482771637,
+   "gravedad": 0.5945021844943906,
+   "friccion": 0.1766365511087961,
+   "var_inercia": 0.670967512788955,
+   "uso_par": 0.255306591528405,
+   "uso_vel": 0.36988356343624185,
+   "kappa": 1.4198682539295717,
+   "razones": [
+    "El error máximo es 7.2 veces menor que con PID (0.50 frente a 3.59 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 17 % mayor y su cómputo es de 32 µs frente a 228 µs.",
+    "La gravedad es el 59 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (2 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 67 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 5.216,
+   "carga": 2.0
+  },
+  "helice": {
+   "inercia": 0.18510796248573672,
+   "acople": 0.000678721295111976,
+   "coriolis": 0.014252929703726264,
+   "gravedad": 0.6034173826332769,
+   "friccion": 0.19654300388214813,
+   "var_inercia": 0.45065663290259605,
+   "uso_par": 0.20546914899006238,
+   "uso_vel": 0.23962396353456514,
+   "kappa": 1.6237556912406155,
+   "razones": [
+    "El error máximo es 5.8 veces menor que con PID (0.41 frente a 2.37 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 33 % mayor y su cómputo es de 32 µs frente a 231 µs.",
+    "La gravedad es el 60 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (1 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 45 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 5.32,
+   "carga": 2.0
+  },
+  "ocho": {
+   "inercia": 0.17416755235729076,
+   "acople": 0.0008072832988523281,
+   "coriolis": 0.017739099217732833,
+   "gravedad": 0.6170866046144352,
+   "friccion": 0.19019946051168884,
+   "var_inercia": 0.8416132903327129,
+   "uso_par": 0.18148499999999998,
+   "uso_vel": 0.2532039231248824,
+   "kappa": 1.7253445279421014,
+   "razones": [
+    "El error máximo es 7.6 veces menor que con PID (0.34 frente a 2.62 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 29 % mayor y su cómputo es de 40 µs frente a 246 µs.",
+    "La gravedad es el 62 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (2 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 84 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 4.21,
+   "carga": 2.0
+  }
+ },
+ "polar": {
+  "pick_place": {
+   "inercia": 0.4676937124904967,
+   "acople": 2.363676470635098e-17,
+   "coriolis": 0.05224288317722581,
+   "gravedad": 0.3858697501722858,
+   "friccion": 0.09419365415999173,
+   "var_inercia": 0.12541793894241837,
+   "uso_par": 0.9623044940548361,
+   "uso_vel": 0.7012096882614148,
+   "kappa": 1.2484389034253929,
+   "razones": [
+    "El error máximo es 10.2 veces menor que con PID (1.39 frente a 14.17 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 6 % mayor y su cómputo es de 29 µs frente a 224 µs.",
+    "La gravedad es el 39 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (5 % del par): un modelo simple rinde casi igual que uno completo.",
+    "Ninguna opción cumple la tolerancia a esta velocidad."
+   ],
+   "fallos": {},
+   "duracion": 2.188,
+   "carga": 2.6666666666666665
+  },
+  "paletizado": {
+   "inercia": 0.30657592137317263,
+   "acople": 1.495331753749541e-17,
+   "coriolis": 0.04221779046686246,
+   "gravedad": 0.5356780371799177,
+   "friccion": 0.11552825098004729,
+   "var_inercia": 0.4114822919965062,
+   "uso_par": 0.5287821980225259,
+   "uso_vel": 0.6396987616502692,
+   "kappa": 1.237968921180346,
+   "razones": [
+    "El error máximo es 7.2 veces menor que con PID (0.83 frente a 6.00 mm).",
+    "La segunda opción es Modos deslizantes: su error máximo es 19 % menor y su cómputo es de 222 µs frente a 29 µs.",
+    "La gravedad es el 54 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (4 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 41 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 13.168000000000001,
+   "carga": 2.6666666666666665
+  },
+  "soldadura": {
+   "inercia": 0.3522524631649166,
+   "acople": 1.5866973119059987e-17,
+   "coriolis": 0.002247837088918663,
+   "gravedad": 0.5254916312875509,
+   "friccion": 0.12000806845861382,
+   "var_inercia": 0.09025781145250855,
+   "uso_par": 0.3888231006122803,
+   "uso_vel": 0.22880712486196678,
+   "kappa": 1.3333333333333335,
+   "razones": [
+    "El error máximo es 7.7 veces menor que con PID (0.40 frente a 3.10 mm).",
+    "La segunda opción es Par calculado: su error máximo es 2 % menor y su cómputo es de 217 µs frente a 29 µs.",
+    "La gravedad es el 53 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (0 % del par): un modelo simple rinde casi igual que uno completo."
+   ],
+   "fallos": {},
+   "duracion": 6.0,
+   "carga": 2.6666666666666665
+  },
+  "pintura": {
+   "inercia": 0.15457848765937204,
+   "acople": 5.2179776126253815e-18,
+   "coriolis": 0.024103414095617375,
+   "gravedad": 0.6807893919484347,
+   "friccion": 0.14052870629657593,
+   "var_inercia": 0.8434446199444261,
+   "uso_par": 0.3239040263995753,
+   "uso_vel": 0.4771336430668439,
+   "kappa": 1.268250178660953,
+   "razones": [
+    "El error máximo es 5.7 veces menor que con PID (0.37 frente a 2.12 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 57 % mayor y su cómputo es de 33 µs frente a 230 µs.",
+    "La gravedad es el 68 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (2 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 84 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 6.844,
+   "carga": 2.6666666666666665
+  },
+  "circulo": {
+   "inercia": 0.15408105687551948,
+   "acople": 5.819233324136055e-18,
+   "coriolis": 0.011772062075552694,
+   "gravedad": 0.6760216972940281,
+   "friccion": 0.1581251837548998,
+   "var_inercia": 0.6476972206930267,
+   "uso_par": 0.3051128954328953,
+   "uso_vel": 0.4969475762292563,
+   "kappa": 1.513878209891433,
+   "razones": [
+    "El error máximo es 7.0 veces menor que con PID (0.43 frente a 3.04 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 31 % mayor y su cómputo es de 29 µs frente a 223 µs.",
+    "La gravedad es el 68 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (1 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 65 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 3.92,
+   "carga": 2.6666666666666665
+  },
+  "cuadrado": {
+   "inercia": 0.17756228047202907,
+   "acople": 6.405113510080866e-18,
+   "coriolis": 0.016210063617747354,
+   "gravedad": 0.6583229840254197,
+   "friccion": 0.14790467188480388,
+   "var_inercia": 0.6813852027957625,
+   "uso_par": 0.4191332242129427,
+   "uso_vel": 0.5474181241716592,
+   "kappa": 1.0974230285565456,
+   "razones": [
+    "El error máximo es 7.1 veces menor que con PID (0.59 frente a 4.17 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 16 % mayor y su cómputo es de 30 µs frente a 228 µs.",
+    "La gravedad es el 66 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (2 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 68 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 5.88,
+   "carga": 2.6666666666666665
+  },
+  "helice": {
+   "inercia": 0.1487001216373899,
+   "acople": 5.376014094083788e-18,
+   "coriolis": 0.01099883518757089,
+   "gravedad": 0.6824174410573608,
+   "friccion": 0.15788360211767838,
+   "var_inercia": 0.5335583646672717,
+   "uso_par": 0.3005353463695547,
+   "uso_vel": 0.4401219484600785,
+   "kappa": 1.234349885916736,
+   "razones": [
+    "El error máximo es 6.7 veces menor que con PID (0.35 frente a 2.36 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 36 % mayor y su cómputo es de 30 µs frente a 225 µs.",
+    "La gravedad es el 68 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (1 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 53 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 5.98,
+   "carga": 2.6666666666666665
+  },
+  "ocho": {
+   "inercia": 0.12296972915921887,
+   "acople": 3.516871145480938e-18,
+   "coriolis": 0.012976910220029194,
+   "gravedad": 0.6985994347280601,
+   "friccion": 0.1654539258926918,
+   "var_inercia": 0.8602152273374979,
+   "uso_par": 0.3194920776634387,
+   "uso_vel": 0.41460273759172633,
+   "kappa": 1.3341534153715655,
+   "razones": [
+    "El error máximo es 8.6 veces menor que con PID (0.33 frente a 2.82 mm).",
+    "La segunda opción es PD + prealimentación dinámica: su error máximo es 72 % mayor y su cómputo es de 29 µs frente a 228 µs.",
+    "La gravedad es el 70 % del par: conviene un control que la conozca.",
+    "Los ejes están casi desacoplados (1 % del par): un modelo simple rinde casi igual que uno completo.",
+    "La inercia de un eje cambia 86 % durante la rutina."
+   ],
+   "fallos": {},
+   "duracion": 4.79,
+   "carga": 2.6666666666666665
+  }
+ }
+}

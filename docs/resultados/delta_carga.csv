@@ -1,0 +1,11 @@
+ley,carga_kg,conocida,rms_mm,max_mm
+pid,0.3,True,23.732,41.102
+pid,0.3,False,23.732,41.102
+ff,0.3,True,2.4917,4.041
+ff,0.3,False,4.1019,7.1386
+ctc,0.3,True,3.7615,5.7498
+ctc,0.3,False,5.1772,9.1166
+smc,0.3,True,4.2577,6.1241
+smc,0.3,False,3.6973,7.7043
+mpc,0.3,True,6.5548,10.735
+mpc,0.3,False,5.1132,8.1951
