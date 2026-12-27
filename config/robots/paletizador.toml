@@ -1,0 +1,104 @@
+# Robot para Delta Controller Robots. Unidades: m, kg, kg·m², N·m (o N), s; giros en grados.
+# Con todas las articulaciones en cero los marcos están alineados con la base (Z arriba, X al frente).
+
+[robot]
+nombre = "Paletizador con paralelogramo"
+familia = "Brazo de 4 ejes con paralelogramos"
+descripcion = "El motor del antebrazo va en la columna y lo mueve por un paralelogramo; otro paralelogramo mantiene horizontal la garra sin motor de muñeca. Fin de línea: cajas, sacos y pallets."
+fuente = "Robot genérico de 60 kg de carga y unos 2,6 m de alcance. Masas de barras equivalentes; accionamientos estimados. Barras del paralelogramo sin masa."
+tarea = "xyz+giro"
+cinematica_analitica = "paletizador"
+tcp = [0.0, 0.0, -0.12]
+reposo = [0.0, 10.0, 10.0, 0.0]
+centro_trabajo = [1.55, 0.0, 0.7]
+carga_max = 60.0
+dt = 0.002
+radio_visual = 0.11
+# q_articulaciones = transmision · q_motores + offset (paralelogramos, correas)
+transmision = [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, -1.0, 1.0, 0.0], [0.0, 0.0, -1.0, 0.0], [0.0, 0.0, 0.0, 1.0]]
+transmision_offset = [0.0, 0.0, 0.0, 0.0, 0.0]
+
+[[articulacion]]
+nombre = "Columna"
+tipo = "R"
+eje = "z"
+offset = [0.0, 0.0, 0.6]
+masa = 180.0
+com = [0.05, 0.0, 0.1]
+inercia = [7.5, 9.15, 9.15, 0.0, 0.0, 0.0]
+
+[[articulacion]]
+nombre = "Brazo"
+tipo = "R"
+eje = "y"
+offset = [0.26, 0.0, 0.21]
+masa = 95.0
+com = [0.0, 0.0, 0.48]
+inercia = [8.984625, 9.044791667, 0.573166667, 0.0, 0.0, 0.0]
+
+[[articulacion]]
+nombre = "Antebrazo"
+tipo = "R"
+eje = "y"
+offset = [0.0, 0.0, 1.05]
+masa = 70.0
+com = [0.42, 0.0, 0.0]
+inercia = [0.378, 8.589, 8.589, 0.0, 0.0, 0.0]
+
+[[articulacion]]
+nombre = "Cabezal"
+tipo = "R"
+eje = "y"
+offset = [1.2, 0.0, 0.0]
+masa = 22.0
+com = [0.08, 0.0, -0.03]
+inercia = [0.093866667, 0.190666667, 0.190666667, 0.0, 0.0, 0.0]
+
+[[articulacion]]
+nombre = "Giro del cabezal"
+tipo = "R"
+eje = "z"
+offset = [0.16, 0.0, -0.12]
+masa = 12.0
+com = [0.0, 0.0, -0.04]
+inercia = [0.0725, 0.0725, 0.125, 0.0, 0.0, 0.0]
+
+[[motor]]
+nombre = "Eje 1"
+tipo = "R"
+limites = [-180.0, 180.0]
+vel_max = 130.0
+par_max = 4500.0
+inercia_rotor = 110.0
+friccion_viscosa = 90.0
+friccion_coulomb = 60.0
+
+[[motor]]
+nombre = "Eje 2"
+tipo = "R"
+limites = [-40.0, 85.0]
+vel_max = 110.0
+par_max = 5200.0
+inercia_rotor = 130.0
+friccion_viscosa = 100.0
+friccion_coulomb = 70.0
+
+[[motor]]
+nombre = "Eje 3"
+tipo = "R"
+limites = [-25.0, 100.0]
+vel_max = 120.0
+par_max = 3600.0
+inercia_rotor = 80.0
+friccion_viscosa = 70.0
+friccion_coulomb = 50.0
+
+[[motor]]
+nombre = "Eje 4"
+tipo = "R"
+limites = [-300.0, 300.0]
+vel_max = 350.0
+par_max = 260.0
+inercia_rotor = 2.0
+friccion_viscosa = 2.5
+friccion_coulomb = 4.0

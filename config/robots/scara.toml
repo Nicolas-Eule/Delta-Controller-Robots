@@ -1,0 +1,92 @@
+# Robot para Delta Controller Robots. Unidades: m, kg, kg·m², N·m (o N), s; giros en grados.
+# Con todas las articulaciones en cero los marcos están alineados con la base (Z arriba, X al frente).
+
+[robot]
+nombre = "SCARA 4 GDL"
+familia = "SCARA (R-R-P-R)"
+descripcion = "Dos giros horizontales y un husillo vertical. Rígido en vertical y muy rápido en el plano: ensamble electrónico, atornillado y pick & place."
+fuente = "Robot genérico de 600 mm de alcance. Masas de barras equivalentes; accionamientos estimados."
+tarea = "xyz+giro"
+cinematica_analitica = "scara"
+tcp = [0.0, 0.0, -0.04]
+reposo = [0.0, 60.0, -0.05, 0.0]
+centro_trabajo = [0.38, 0.0, 0.05]
+carga_max = 3.0
+dt = 0.002
+radio_visual = 0.04
+
+[[articulacion]]
+nombre = "Brazo 1"
+tipo = "R"
+eje = "z"
+offset = [0.0, 0.0, 0.32]
+masa = 4.0
+com = [0.16, 0.0, 0.0]
+inercia = [0.005466667, 0.045333333, 0.046533333, 0.0, 0.0, 0.0]
+
+[[articulacion]]
+nombre = "Brazo 2"
+tipo = "R"
+eje = "z"
+offset = [0.325, 0.0, 0.0]
+masa = 3.2
+com = [0.12, 0.0, 0.03]
+inercia = [0.006506667, 0.02784, 0.026666667, 0.0, 0.0, 0.0]
+
+[[articulacion]]
+nombre = "Husillo"
+tipo = "P"
+eje = "z"
+offset = [0.275, 0.0, 0.0]
+masa = 0.8
+com = [0.0, 0.0, 0.0]
+inercia = [0.006026667, 0.006026667, 5.3333e-05, 0.0, 0.0, 0.0]
+
+[[articulacion]]
+nombre = "Giro"
+tipo = "R"
+eje = "z"
+offset = [0.0, 0.0, -0.1]
+masa = 0.3
+com = [0.0, 0.0, -0.01]
+inercia = [0.0001025, 0.0001025, 0.000125, 0.0, 0.0, 0.0]
+
+[[motor]]
+nombre = "Eje 1"
+tipo = "R"
+limites = [-130.0, 130.0]
+vel_max = 450.0
+par_max = 90.0
+inercia_rotor = 0.25
+friccion_viscosa = 0.8
+friccion_coulomb = 1.5
+
+[[motor]]
+nombre = "Eje 2"
+tipo = "R"
+limites = [-145.0, 145.0]
+vel_max = 600.0
+par_max = 45.0
+inercia_rotor = 0.08
+friccion_viscosa = 0.4
+friccion_coulomb = 0.8
+
+[[motor]]
+nombre = "Eje Z"
+tipo = "P"
+limites = [-0.2, 0.0]
+vel_max = 1.1
+par_max = 250.0
+inercia_rotor = 1.2
+friccion_viscosa = 25.0
+friccion_coulomb = 6.0
+
+[[motor]]
+nombre = "Eje 4"
+tipo = "R"
+limites = [-360.0, 360.0]
+vel_max = 1500.0
+par_max = 6.0
+inercia_rotor = 0.004
+friccion_viscosa = 0.02
+friccion_coulomb = 0.1

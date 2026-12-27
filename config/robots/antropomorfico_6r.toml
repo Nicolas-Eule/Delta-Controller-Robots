@@ -1,0 +1,130 @@
+# Robot para Delta Controller Robots. Unidades: m, kg, kg·m², N·m (o N), s; giros en grados.
+# Con todas las articulaciones en cero los marcos están alineados con la base (Z arriba, X al frente).
+
+[robot]
+nombre = "Brazo antropomórfico 6R"
+familia = "Antropomórfico (6 GDL, muñeca esférica)"
+descripcion = "Seis giros como un brazo humano: hombro, codo y muñeca esférica. Alcanza cualquier posición y orientación; se usa en soldadura, pintura, ensamble y carga de máquinas."
+fuente = "Cotas, masas e inercias del ABB IRB 120-3/0.58 publicadas por ROS-Industrial (abb_irb120_support, Apache 2.0). Pares, fricción e inercia de motores estimados."
+tarea = "6d"
+cinematica_analitica = "antropomorfico"
+tcp = [0.08, 0.0, 0.0]
+reposo = [0.0, 0.0, 0.0, 0.0, 90.0, 0.0]
+centro_trabajo = [0.37, 0.0, 0.18]
+carga_max = 3.0
+dt = 0.002
+radio_visual = 0.045
+
+[[articulacion]]
+nombre = "Base"
+tipo = "R"
+eje = "z"
+offset = [0.0, 0.0, 0.0]
+masa = 3.067
+com = [9.77e-05, -0.00012, 0.23841]
+inercia = [0.0142175, 0.0144041, 0.0104533, -1.2858e-05, -2.3136e-05, 1.934e-05]
+
+[[articulacion]]
+nombre = "Hombro"
+tipo = "R"
+eje = "y"
+offset = [0.0, 0.0, 0.29]
+masa = 3.909
+com = [0.00078, -0.00212, 0.10124]
+inercia = [0.0603111, 0.041569, 0.0259548, 9.834e-06, 5.7241e-05, -0.00050497]
+
+[[articulacion]]
+nombre = "Codo"
+tipo = "R"
+eje = "y"
+offset = [0.0, 0.0, 0.27]
+masa = 2.944
+com = [0.02281, 0.00106, 0.05791]
+inercia = [0.00835606, 0.016713, 0.0126984, -8.0154e-05, 0.00142884, -0.000182227]
+
+[[articulacion]]
+nombre = "Giro del antebrazo"
+tipo = "R"
+eje = "x"
+offset = [0.0, 0.0, 0.07]
+masa = 1.328
+com = [0.2247, 0.00015, 0.00041]
+inercia = [0.00284661, 0.00401346, 0.0052535, -2.1276e-05, -1.6435e-05, 1.3134e-05]
+
+[[articulacion]]
+nombre = "Flexión de muñeca"
+tipo = "R"
+eje = "y"
+offset = [0.302, 0.0, 0.0]
+masa = 0.546
+com = [-0.00109, 3.68e-05, 6.22e-05]
+inercia = [0.000404891, 0.000892825, 0.000815468, 1.619e-06, 8.47e-07, -1.5e-08]
+
+[[articulacion]]
+nombre = "Giro de la brida"
+tipo = "R"
+eje = "x"
+offset = [0.072, 0.0, 0.0]
+masa = 0.137
+com = [-0.00706, -0.00017, -1.32e-06]
+inercia = [0.001, 0.001, 0.001, 0.0, 0.0, 0.0]
+
+[[motor]]
+nombre = "Eje 1"
+tipo = "R"
+limites = [-165.0, 165.0]
+vel_max = 250.0
+par_max = 120.0
+inercia_rotor = 0.35
+friccion_viscosa = 1.5
+friccion_coulomb = 2.5
+
+[[motor]]
+nombre = "Eje 2"
+tipo = "R"
+limites = [-110.0, 110.0]
+vel_max = 250.0
+par_max = 120.0
+inercia_rotor = 0.35
+friccion_viscosa = 1.5
+friccion_coulomb = 2.5
+
+[[motor]]
+nombre = "Eje 3"
+tipo = "R"
+limites = [-110.0, 70.0]
+vel_max = 250.0
+par_max = 75.0
+inercia_rotor = 0.18
+friccion_viscosa = 0.9
+friccion_coulomb = 1.6
+
+[[motor]]
+nombre = "Eje 4"
+tipo = "R"
+limites = [-160.0, 160.0]
+vel_max = 320.0
+par_max = 20.0
+inercia_rotor = 0.03
+friccion_viscosa = 0.15
+friccion_coulomb = 0.4
+
+[[motor]]
+nombre = "Eje 5"
+tipo = "R"
+limites = [-120.0, 120.0]
+vel_max = 320.0
+par_max = 20.0
+inercia_rotor = 0.03
+friccion_viscosa = 0.15
+friccion_coulomb = 0.4
+
+[[motor]]
+nombre = "Eje 6"
+tipo = "R"
+limites = [-400.0, 400.0]
+vel_max = 420.0
+par_max = 12.0
+inercia_rotor = 0.012
+friccion_viscosa = 0.08
+friccion_coulomb = 0.25

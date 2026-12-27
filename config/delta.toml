@@ -1,0 +1,118 @@
+# =====================================================================
+#  Robot Delta - parámetros del modelo
+#  Unidades SI (m, kg, s, rad salvo que diga _deg).
+#
+#  Marco del robot: origen en el centro del plano de los ejes de los
+#  motores, Z hacia arriba. Ángulo articular theta positivo = brazo hacia
+#  abajo (en el CAD, la pose de ensamble tiene theta = 70,0 grados).
+# =====================================================================
+
+[geometria]
+# Extraído de Robot_Delta.stp (Autodesk Inventor 2027) a partir de los ejes
+# cilíndricos de las articulaciones (ver tools/extraer_geometria_cad.py).
+R  = 0.06328    # centro base -> eje del motor
+r  = 0.03249    # centro plataforma -> eje de la rótula inferior
+L1 = 0.13600    # brazo (eje motor -> eje rótula superior)
+L2 = 0.27900    # antebrazo (eje rótula superior -> eje rótula inferior)
+# Frente del robot (v3.4): la cara de la estructura entre las caras Izquierda
+# y Derecha mira hacia -Y (vista «Frente»); X a la derecha, Y hacia el fondo.
+# El brazo 2 apunta al operario. Antes (v3.3): [180.0, 300.0, 60.0].
+phi_deg = [150.0, 270.0, 30.0]   # dirección de cada brazo en el plano XY
+ancho_paralelogramo = 0.072
+theta_cad_deg = 70.0             # pose de ensamble del CAD
+
+[limites]
+# AJUSTAR con el robot físico (topes mecánicos y rótulas).
+q_min_deg = -30.0
+q_max_deg = 95.0
+rotula_max_deg = 30.0      # inclinación lateral máxima del antebrazo
+z_min = -0.41              # m, no bajar de aquí
+z_max = -0.17
+
+[masa]
+# Material del CAD: "Genérico" (sin densidad). Se asume PLA impreso
+# (1.24 g/cm3). AJUSTAR si las piezas son de aluminio u otro material.
+densidad_kg_m3 = 1240.0
+vol_brazo_cm3 = 11.97          # Eslabon_Superior
+vol_eje_rotula_sup_cm3 = 4.11  # en el codo
+vol_antebrazo_cm3 = 20.21      # cada barra (2 por paralelogramo)
+vol_plataforma_cm3 = 24.11     # Soporte_Efector_Final
+vol_eje_rotula_inf_cm3 = 4.30  # 3 en la plataforma
+fraccion_antebrazo_codo = 0.6667   # reparto de masa del antebrazo (codo/plataforma)
+
+[motor]
+# Dynamixel MX-64 (12 V). Valores de la hoja de datos de ROBOTIS; la
+# inercia reflejada y la fricción son estimaciones a identificar.
+par_bloqueo = 6.0              # N m
+vel_vacio_rpm = 63.0
+corriente_bloqueo = 4.1        # A
+reduccion = 200.0
+inercia_reflejada = 0.004      # kg m2 (ESTIMADA)
+friccion_viscosa = 0.05        # N m s/rad (ESTIMADA)
+friccion_coulomb = 0.08        # N m (ESTIMADA)
+par_limite = 5.0               # N m, límite de seguridad por software
+
+[control]
+dt = 0.005                     # periodo del lazo (200 Hz)
+subpasos_planta = 5
+# v3.5: cómo llega el par de la ley de control al motor.
+#   "posicion" = cascada: q_cmd = q + (tau + B_e qd_ref)/K_s por el lazo de posición del MX-64 (recomendado)
+#   "par"      = corriente directa (dir. 70/71 del Protocolo 1.0). Experimental: vibra en el MX-64.
+via = "posicion"
+rigidez_servo_nm_rad = 20.0    # K_s del lazo interno del servo (P = 32). IDENTIFICAR: app > Teoría de control > Identificar
+filtro_vel_hz = 12.0           # ancho de banda del observador alfa-beta de velocidad
+ctc_wn = 30.0                  # par calculado: frecuencia natural del error [rad/s]
+ctc_zeta = 1.0                 #   amortiguamiento (1 = crítico, sin sobrepaso)
+ctc_ki = 0.0                   #   integral opcional
+smc_lambda = 25.0              # modos deslizantes: pendiente de la superficie s = de + lambda e
+smc_kd = 0.2                   #   ganancia lineal sobre s [N m s/rad]
+smc_k = 0.3                    #   ganancia robusta [N m]
+smc_phi = 0.4                  #   capa límite (evita el castañeteo)
+mpc_n = 12                     # MPC: horizonte (pasos de 5 ms)
+mpc_qp = 10000.0               #   peso del error de posición
+mpc_qv = 40.0                  #   peso del error de velocidad
+mpc_r = 0.001                  #   peso del esfuerzo
+
+[simulacion]
+# Gemelo digital (v3.5). planta = "modelo" (dinámica de Codourey) o "pybullet" (URDF + PyBullet).
+# Las dos usan el modelo eléctrico del MX-64 (delta_core/motor.py).
+planta = "modelo"
+tension_v = 12.0
+tau_corriente_ms = 3.0         # lazo de corriente del modo par (ESTIMADO)
+retardo_ms = 2.0               # USB + bus Dynamixel (ESTIMADO)
+ruido_vel_rad_s = 0.03         # ruido de la velocidad que reporta el servo
+
+[dynamixel]
+puerto = "COM3"                # Windows: COMx (app en modo USB)
+puerto_linux = "/dev/dynamixel"  # Raspberry Pi: enlace que crea la regla udev (o /dev/ttyUSB0)
+baudrate = 1000000
+protocolo = 1.0                # 1.0 = firmware original del LabSIR (escaneado el 2026-12-07); 2.0 = firmware MX(2.0)
+ids = [1, 2, 3]                # ID del motor de cada brazo (mismo orden que phi_deg)
+signo = [1, 1, 1]              # +1 si theta positivo (abajo) aumenta la posición
+offset_deg = [0.0, 0.0, 0.0]   # theta = signo*(pos_deg - 180) + offset  (calibrar)
+
+[herramienta_dxl]
+# Brazo 3 GDL de la herramienta: 3 AX-12A en el mismo bus que los MX-64
+# (Protocolo 1.0, 1 Mbps; escaneados el 2026-12-08 con IDs 7, 8 y 9).
+# La app los mueve desde Tarea > Herramienta > "Brazo 3 GDL" (tema celda/delta/herramienta)
+# y Node-RED con celda/delta/cmd/herramienta.
+habilitada = false                            # true cuando el brazo 3GL esté conectado
+herramienta = "brazo_3gdl"                    # solo sigue a esta herramienta de la app
+ids = [7, 8, 9]                               # SUPUESTO: 7 = Giro, 8 = Hombro, 9 = Codo (comprobar con 'led')
+articulaciones = ["Giro", "Hombro", "Codo"]
+signo = [1, 1, 1]                             # -1 si la articulación gira al revés
+offset_deg = [0.0, 0.0, 0.0]                  # ángulo cuando el AX-12A está en el centro (512)
+limites_deg = [[-150, 150], [-90, 90], [-135, 135]]   # el AX-12A cubre ±150° alrededor del centro
+velocidad_rpm = 30                            # velocidad de movimiento (máx. 114 rpm)
+
+[seguridad]
+# Temperatura interna de los MX-64 (el motor se apaga solo a 80 °C, Temperature Limit).
+temp_aviso_c = 65.0            # publica una alarma de aviso
+temp_paro_c = 72.0             # detiene la rutina y no acepta otra hasta que baje
+tension_min_v = 10.5           # aviso por caída de la fuente de 12 V
+
+[mqtt]
+broker = "localhost"           # lo usa la Pi (el broker corre en ella)
+broker_app = "delta-pi.local"  # lo usa la app de Windows: nombre o IP de la Pi
+puerto = 1883
+prefijo = "celda/delta"

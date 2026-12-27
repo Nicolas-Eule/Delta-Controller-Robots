@@ -1,0 +1,208 @@
+<?xml version="1.0"?>
+<!-- Generado por Delta Controller Robots (delta_core/urdf.py) desde config/delta.toml. No editar a mano. -->
+<robot name="delta">
+  <link name="base">
+    <inertial>
+      <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="1.000000"/>
+      <inertia ixx="1.000e-03" ixy="0" ixz="0" iyy="1.000e-03" iyz="0" izz="1.000e-03"/>
+    </inertial>
+    <visual>
+      <geometry><cylinder radius="0.0833" length="0.006"/></geometry>
+      <material name="gris"><color rgba="0.55 0.58 0.62 1"/></material>
+    </visual>
+  </link>
+  <joint name="motor_1" type="revolute">
+    <parent link="base"/>
+    <child link="brazo_1"/>
+    <origin xyz="-0.054802 0.031640 0" rpy="0 0 2.617994"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.5236" upper="1.6581" effort="5.0" velocity="6.597"/>
+    <dynamics damping="0" friction="0"/>
+  </joint>
+  <link name="brazo_1">
+    <inertial>
+      <origin xyz="0.085381 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.019939"/>
+      <inertia ixx="2.000e-03" ixy="0" ixz="0" iyy="4.040e-03" iyz="0" izz="2.040e-03"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.068000 0 0" rpy="0 1.570796 0"/>
+      <geometry><cylinder radius="0.008" length="0.136000"/></geometry>
+      <material name="azul"><color rgba="0.16 0.45 0.85 1"/></material>
+    </visual>
+  </link>
+  <joint name="rotula_sup_1a" type="spherical">
+    <parent link="brazo_1"/>
+    <child link="barra_1a"/>
+    <origin xyz="0.136000 0.036000 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <link name="barra_1a">
+    <inertial>
+      <origin xyz="0.139500 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.025060"/>
+      <inertia ixx="2.005e-07" ixy="0" ixz="0" iyy="1.627e-04" iyz="0" izz="1.627e-04"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.139500 0 0" rpy="0 1.570796 0"/>
+      <geometry><cylinder radius="0.004" length="0.279000"/></geometry>
+      <material name="naranja"><color rgba="0.95 0.55 0.15 1"/></material>
+    </visual>
+  </link>
+  <joint name="rotula_sup_1b" type="spherical">
+    <parent link="brazo_1"/>
+    <child link="barra_1b"/>
+    <origin xyz="0.136000 -0.036000 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <link name="barra_1b">
+    <inertial>
+      <origin xyz="0.139500 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.025060"/>
+      <inertia ixx="2.005e-07" ixy="0" ixz="0" iyy="1.627e-04" iyz="0" izz="1.627e-04"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.139500 0 0" rpy="0 1.570796 0"/>
+      <geometry><cylinder radius="0.004" length="0.279000"/></geometry>
+      <material name="naranja"><color rgba="0.95 0.55 0.15 1"/></material>
+    </visual>
+  </link>
+  <joint name="motor_2" type="revolute">
+    <parent link="base"/>
+    <child link="brazo_2"/>
+    <origin xyz="-0.000000 -0.063280 0" rpy="0 0 4.712389"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.5236" upper="1.6581" effort="5.0" velocity="6.597"/>
+    <dynamics damping="0" friction="0"/>
+  </joint>
+  <link name="brazo_2">
+    <inertial>
+      <origin xyz="0.085381 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.019939"/>
+      <inertia ixx="2.000e-03" ixy="0" ixz="0" iyy="4.040e-03" iyz="0" izz="2.040e-03"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.068000 0 0" rpy="0 1.570796 0"/>
+      <geometry><cylinder radius="0.008" length="0.136000"/></geometry>
+      <material name="azul"><color rgba="0.16 0.45 0.85 1"/></material>
+    </visual>
+  </link>
+  <joint name="rotula_sup_2a" type="spherical">
+    <parent link="brazo_2"/>
+    <child link="barra_2a"/>
+    <origin xyz="0.136000 0.036000 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <link name="barra_2a">
+    <inertial>
+      <origin xyz="0.139500 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.025060"/>
+      <inertia ixx="2.005e-07" ixy="0" ixz="0" iyy="1.627e-04" iyz="0" izz="1.627e-04"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.139500 0 0" rpy="0 1.570796 0"/>
+      <geometry><cylinder radius="0.004" length="0.279000"/></geometry>
+      <material name="naranja"><color rgba="0.95 0.55 0.15 1"/></material>
+    </visual>
+  </link>
+  <joint name="rotula_sup_2b" type="spherical">
+    <parent link="brazo_2"/>
+    <child link="barra_2b"/>
+    <origin xyz="0.136000 -0.036000 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <link name="barra_2b">
+    <inertial>
+      <origin xyz="0.139500 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.025060"/>
+      <inertia ixx="2.005e-07" ixy="0" ixz="0" iyy="1.627e-04" iyz="0" izz="1.627e-04"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.139500 0 0" rpy="0 1.570796 0"/>
+      <geometry><cylinder radius="0.004" length="0.279000"/></geometry>
+      <material name="naranja"><color rgba="0.95 0.55 0.15 1"/></material>
+    </visual>
+  </link>
+  <joint name="motor_3" type="revolute">
+    <parent link="base"/>
+    <child link="brazo_3"/>
+    <origin xyz="0.054802 0.031640 0" rpy="0 0 0.523599"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.5236" upper="1.6581" effort="5.0" velocity="6.597"/>
+    <dynamics damping="0" friction="0"/>
+  </joint>
+  <link name="brazo_3">
+    <inertial>
+      <origin xyz="0.085381 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.019939"/>
+      <inertia ixx="2.000e-03" ixy="0" ixz="0" iyy="4.040e-03" iyz="0" izz="2.040e-03"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.068000 0 0" rpy="0 1.570796 0"/>
+      <geometry><cylinder radius="0.008" length="0.136000"/></geometry>
+      <material name="azul"><color rgba="0.16 0.45 0.85 1"/></material>
+    </visual>
+  </link>
+  <joint name="rotula_sup_3a" type="spherical">
+    <parent link="brazo_3"/>
+    <child link="barra_3a"/>
+    <origin xyz="0.136000 0.036000 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <link name="barra_3a">
+    <inertial>
+      <origin xyz="0.139500 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.025060"/>
+      <inertia ixx="2.005e-07" ixy="0" ixz="0" iyy="1.627e-04" iyz="0" izz="1.627e-04"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.139500 0 0" rpy="0 1.570796 0"/>
+      <geometry><cylinder radius="0.004" length="0.279000"/></geometry>
+      <material name="naranja"><color rgba="0.95 0.55 0.15 1"/></material>
+    </visual>
+  </link>
+  <joint name="rotula_sup_3b" type="spherical">
+    <parent link="brazo_3"/>
+    <child link="barra_3b"/>
+    <origin xyz="0.136000 -0.036000 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <link name="barra_3b">
+    <inertial>
+      <origin xyz="0.139500 0.000000 0.000000" rpy="0 0 0"/>
+      <mass value="0.025060"/>
+      <inertia ixx="2.005e-07" ixy="0" ixz="0" iyy="1.627e-04" iyz="0" izz="1.627e-04"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.139500 0 0" rpy="0 1.570796 0"/>
+      <geometry><cylinder radius="0.004" length="0.279000"/></geometry>
+      <material name="naranja"><color rgba="0.95 0.55 0.15 1"/></material>
+    </visual>
+  </link>
+  <joint name="rotula_inf_1a" type="spherical">
+    <parent link="barra_1a"/>
+    <child link="plataforma"/>
+    <origin xyz="0.279000 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <link name="plataforma">
+    <inertial>
+      <origin xyz="-0.032490 -0.036000 0.000000" rpy="0 0 0"/>
+      <mass value="0.045892"/>
+      <inertia ixx="1.211e-05" ixy="0" ixz="0" iyy="1.211e-05" iyz="0" izz="2.422e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.032490 -0.036000 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.0385" length="0.008"/></geometry>
+      <material name="gris"/>
+    </visual>
+  </link>
+  <!-- Cierres de la cadena (no caben en URDF): barra_ib extremo (L2,0,0) y barra_ia (i>1)
+       se unen a la plataforma con restricciones punto a punto en el simulador. -->
+  <!-- cierre barra_1b -> plataforma en (0.03249, -0.03600, 0.00000) m -->
+  <!-- cierre barra_2a -> plataforma en (-0.04742, 0.01014, 0.00000) m -->
+  <!-- cierre barra_2b -> plataforma en (0.01493, 0.04614, 0.00000) m -->
+  <!-- cierre barra_3a -> plataforma en (0.01493, -0.04614, 0.00000) m -->
+  <!-- cierre barra_3b -> plataforma en (-0.04742, -0.01014, 0.00000) m -->
+</robot>

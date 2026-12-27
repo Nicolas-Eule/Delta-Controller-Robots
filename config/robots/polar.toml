@@ -1,0 +1,73 @@
+# Robot para Delta Controller Robots. Unidades: m, kg, kg·m², N·m (o N), s; giros en grados.
+# Con todas las articulaciones en cero los marcos están alineados con la base (Z arriba, X al frente).
+
+[robot]
+nombre = "Polar (esférico) 3 GDL"
+familia = "Polar (R-R-P)"
+descripcion = "La configuración del primer robot industrial (Unimate): giro, elevación y brazo telescópico. Fundición y carga de máquinas."
+fuente = "Robot genérico. Masas de cajas equivalentes; accionamientos estimados."
+tarea = "xyz"
+cinematica_analitica = "polar"
+tcp = [0.1, 0.0, 0.0]
+reposo = [0.0, 0.0, 0.15]
+centro_trabajo = [0.75, 0.0, 0.45]
+carga_max = 8.0
+dt = 0.002
+radio_visual = 0.05
+
+[[articulacion]]
+nombre = "Base"
+tipo = "R"
+eje = "z"
+offset = [0.0, 0.0, 0.3]
+masa = 40.0
+com = [0.0, 0.0, 0.1]
+inercia = [0.941666667, 0.941666667, 0.816666667, 0.0, 0.0, 0.0]
+
+[[articulacion]]
+nombre = "Elevación"
+tipo = "R"
+eje = "y"
+offset = [0.0, 0.0, 0.35]
+masa = 22.0
+com = [0.05, 0.0, 0.0]
+inercia = [0.093866667, 0.706933333, 0.706933333, 0.0, 0.0, 0.0]
+
+[[articulacion]]
+nombre = "Brazo telescópico"
+tipo = "P"
+eje = "x"
+offset = [0.45, 0.0, 0.0]
+masa = 9.0
+com = [-0.1, 0.0, 0.0]
+inercia = [0.0096, 0.4848, 0.4848, 0.0, 0.0, 0.0]
+
+[[motor]]
+nombre = "Eje 1"
+tipo = "R"
+limites = [-170.0, 170.0]
+vel_max = 150.0
+par_max = 260.0
+inercia_rotor = 2.5
+friccion_viscosa = 5.0
+friccion_coulomb = 5.0
+
+[[motor]]
+nombre = "Eje 2"
+tipo = "R"
+limites = [-50.0, 60.0]
+vel_max = 120.0
+par_max = 320.0
+inercia_rotor = 2.5
+friccion_viscosa = 5.0
+friccion_coulomb = 5.0
+
+[[motor]]
+nombre = "Eje R"
+tipo = "P"
+limites = [0.0, 0.55]
+vel_max = 1.1
+par_max = 320.0
+inercia_rotor = 4.0
+friccion_viscosa = 40.0
+friccion_coulomb = 12.0

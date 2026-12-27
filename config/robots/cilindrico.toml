@@ -1,0 +1,92 @@
+# Robot para Delta Controller Robots. Unidades: m, kg, kg·m², N·m (o N), s; giros en grados.
+# Con todas las articulaciones en cero los marcos están alineados con la base (Z arriba, X al frente).
+
+[robot]
+nombre = "Cilíndrico 4 GDL"
+familia = "Cilíndrico (R-P-P-R)"
+descripcion = "Columna giratoria con carro vertical y brazo telescópico. Alimentación de prensas, manejo de obleas y de tubos."
+fuente = "Robot genérico. Masas de cajas equivalentes; accionamientos estimados."
+tarea = "xyz+giro"
+cinematica_analitica = "cilindrico"
+tcp = [0.0, 0.0, -0.1]
+reposo = [0.0, 0.2, 0.15, 0.0]
+centro_trabajo = [0.58, 0.0, 0.35]
+carga_max = 6.0
+dt = 0.002
+radio_visual = 0.05
+
+[[articulacion]]
+nombre = "Columna"
+tipo = "R"
+eje = "z"
+offset = [0.0, 0.0, 0.3]
+masa = 25.0
+com = [0.0, 0.0, 0.2]
+inercia = [1.463541667, 1.463541667, 0.260416667, 0.0, 0.0, 0.0]
+
+[[articulacion]]
+nombre = "Carro vertical"
+tipo = "P"
+eje = "z"
+offset = [0.0, 0.0, 0.0]
+masa = 12.0
+com = [0.03, 0.0, 0.0]
+inercia = [0.08, 0.1025, 0.1025, 0.0, 0.0, 0.0]
+
+[[articulacion]]
+nombre = "Brazo telescópico"
+tipo = "P"
+eje = "x"
+offset = [0.15, 0.0, 0.0]
+masa = 7.0
+com = [-0.05, 0.0, 0.0]
+inercia = [0.007466667, 0.250191667, 0.250191667, 0.0, 0.0, 0.0]
+
+[[articulacion]]
+nombre = "Giro"
+tipo = "R"
+eje = "z"
+offset = [0.2, 0.0, -0.05]
+masa = 1.2
+com = [0.0, 0.0, -0.03]
+inercia = [0.00164, 0.00164, 0.002, 0.0, 0.0, 0.0]
+
+[[motor]]
+nombre = "Eje 1"
+tipo = "R"
+limites = [-165.0, 165.0]
+vel_max = 180.0
+par_max = 130.0
+inercia_rotor = 1.4
+friccion_viscosa = 3.0
+friccion_coulomb = 3.0
+
+[[motor]]
+nombre = "Eje Z"
+tipo = "P"
+limites = [0.0, 0.6]
+vel_max = 1.3
+par_max = 1200.0
+inercia_rotor = 8.0
+friccion_viscosa = 80.0
+friccion_coulomb = 25.0
+
+[[motor]]
+nombre = "Eje R"
+tipo = "P"
+limites = [0.0, 0.5]
+vel_max = 1.7
+par_max = 320.0
+inercia_rotor = 3.0
+friccion_viscosa = 30.0
+friccion_coulomb = 10.0
+
+[[motor]]
+nombre = "Eje 4"
+tipo = "R"
+limites = [-300.0, 300.0]
+vel_max = 400.0
+par_max = 14.0
+inercia_rotor = 0.02
+friccion_viscosa = 0.08
+friccion_coulomb = 0.25

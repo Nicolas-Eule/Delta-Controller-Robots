@@ -1,0 +1,73 @@
+# Robot para Delta Controller Robots. Unidades: m, kg, kg·m², N·m (o N), s; giros en grados.
+# Con todas las articulaciones en cero los marcos están alineados con la base (Z arriba, X al frente).
+
+[robot]
+nombre = "Cartesiano / pórtico 3 GDL"
+familia = "Cartesiano (P-P-P)"
+descripcion = "Tres avances perpendiculares: la dinámica es casi constante y desacoplada. Corte, dosificado, impresión, inspección y carga de máquinas."
+fuente = "Robot genérico de 1,0 × 1,0 × 0,6 m. Masas de cajas equivalentes; accionamientos estimados."
+tarea = "xyz"
+cinematica_analitica = "cartesiano"
+tcp = [0.0, 0.0, -0.2]
+reposo = [0.5, 0.0, -0.1]
+centro_trabajo = [0.5, 0.0, 0.35]
+carga_max = 8.0
+dt = 0.002
+radio_visual = 0.05
+
+[[articulacion]]
+nombre = "Puente X"
+tipo = "P"
+eje = "x"
+offset = [0.0, 0.0, 1.0]
+masa = 28.0
+com = [0.0, 0.0, 0.0]
+inercia = [3.3936, 0.0672, 3.3936, 0.0, 0.0, 0.0]
+
+[[articulacion]]
+nombre = "Carro Y"
+tipo = "P"
+eje = "y"
+offset = [0.0, 0.0, 0.0]
+masa = 9.0
+com = [0.0, 0.0, 0.0]
+inercia = [0.0492, 0.0543, 0.0435, 0.0, 0.0, 0.0]
+
+[[articulacion]]
+nombre = "Columna Z"
+tipo = "P"
+eje = "z"
+offset = [0.0, 0.0, -0.1]
+masa = 5.0
+com = [0.0, 0.0, 0.1]
+inercia = [0.152666667, 0.152666667, 0.005333333, 0.0, 0.0, 0.0]
+
+[[motor]]
+nombre = "Eje X"
+tipo = "P"
+limites = [0.0, 1.0]
+vel_max = 1.8
+par_max = 700.0
+inercia_rotor = 9.0
+friccion_viscosa = 60.0
+friccion_coulomb = 20.0
+
+[[motor]]
+nombre = "Eje Y"
+tipo = "P"
+limites = [-0.5, 0.5]
+vel_max = 1.8
+par_max = 350.0
+inercia_rotor = 4.0
+friccion_viscosa = 35.0
+friccion_coulomb = 12.0
+
+[[motor]]
+nombre = "Eje Z"
+tipo = "P"
+limites = [-0.6, 0.0]
+vel_max = 1.2
+par_max = 380.0
+inercia_rotor = 2.5
+friccion_viscosa = 30.0
+friccion_coulomb = 10.0
