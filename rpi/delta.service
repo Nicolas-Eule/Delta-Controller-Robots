@@ -1,0 +1,16 @@
+[Unit]
+Description=Servidor del robot Delta
+After=network-online.target mosquitto.service
+Wants=network-online.target mosquitto.service
+
+[Service]
+User=__USER__
+WorkingDirectory=__DIR__
+ExecStart=__DIR__/.venv/bin/python rpi/delta_server.py
+Restart=always
+RestartSec=3
+Nice=-10
+# El adaptador puede tardar en aparecer tras un arranque en frío: el servicio reintenta solo.
+
+[Install]
+WantedBy=multi-user.target

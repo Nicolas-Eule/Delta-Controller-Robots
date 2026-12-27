@@ -1,0 +1,17 @@
+# Metadatos del .exe (Propiedades > Detalles en Windows). Usado por PyInstaller.
+VSVersionInfo(
+  ffi=FixedFileInfo(filevers=(5, 0, 0, 0), prodvers=(5, 0, 0, 0), mask=0x3f, flags=0x0,
+                    OS=0x40004, fileType=0x1, subtype=0x0, date=(0, 0)),
+  kids=[
+    StringFileInfo([StringTable('0C0A04B0', [
+      StringStruct('CompanyName', 'Delta Controller Robots'),
+      StringStruct('FileDescription', 'Delta Controller Robots - Control de robots Delta e industriales'),
+      StringStruct('FileVersion', '5.0.0'),
+      StringStruct('InternalName', 'Delta Controller Robots'),
+      StringStruct('LegalCopyright', '(c) 2026 Jorge Nicolas Garzón Acevedo (jngarzona@unal.edu.co). Uso no comercial.'),
+      StringStruct('OriginalFilename', 'DeltaControllerRobots.exe'),
+      StringStruct('ProductName', 'Delta Controller Robots'),
+      StringStruct('ProductVersion', '5.0.0')])]),
+    VarFileInfo([VarStruct('Translation', [0x0C0A, 1200])])
+  ]
+)

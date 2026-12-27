@@ -1,0 +1,833 @@
+[
+  {
+    "id": "f_delta",
+    "type": "tab",
+    "label": "Robot Delta - celda flexible",
+    "disabled": false,
+    "info": "Puente entre la celda (SCADA, ABB), la app de escritorio y el robot Delta (Raspberry Pi 5). Broker: Mosquitto en la Pi (delta-pi.local:1883; cambie a la IP si su red no resuelve .local). Rutinas vía app: publican en celda/delta/app/rutina y la app responde en celda/delta/app/estado."
+  },
+  {
+    "id": "b_mqtt",
+    "type": "mqtt-broker",
+    "name": "Broker celda",
+    "broker": "delta-pi.local",
+    "port": "1883",
+    "clientid": "nodered-celda",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "30",
+    "cleansession": true
+  },
+  {
+    "id": "in_state",
+    "type": "mqtt in",
+    "z": "f_delta",
+    "name": "Estado Delta",
+    "topic": "celda/delta/state",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "b_mqtt",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "fn_state"
+      ]
+    ]
+  },
+  {
+    "id": "fn_state",
+    "type": "function",
+    "z": "f_delta",
+    "name": "Estado -> celda (mm, grados)",
+    "func": "const s = msg.payload;\nmsg.payload = {\n  ocupado: s.ocupado,\n  x_mm: +(s.p[0]*1000).toFixed(1), y_mm: +(s.p[1]*1000).toFixed(1), z_mm: +(s.p[2]*1000).toFixed(1),\n  q_deg: s.q.map(v => +(v*180/Math.PI).toFixed(2)),\n  modo: s.modo, t: s.t\n};\nmsg.topic = 'celda/estado/delta';\nreturn msg;",
+    "outputs": 1,
+    "x": 390,
+    "y": 80,
+    "wires": [
+      [
+        "out_cell_state",
+        "dbg_state"
+      ]
+    ]
+  },
+  {
+    "id": "out_cell_state",
+    "type": "mqtt out",
+    "z": "f_delta",
+    "name": "celda/estado/delta",
+    "topic": "",
+    "qos": "0",
+    "retain": "true",
+    "broker": "b_mqtt",
+    "x": 660,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "dbg_state",
+    "type": "debug",
+    "z": "f_delta",
+    "name": "estado",
+    "active": false,
+    "tosidebar": true,
+    "complete": "payload",
+    "x": 640,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "in_res",
+    "type": "mqtt in",
+    "z": "f_delta",
+    "name": "Resultado de rutina",
+    "topic": "celda/delta/result",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "b_mqtt",
+    "inputs": 0,
+    "x": 140,
+    "y": 170,
+    "wires": [
+      [
+        "fn_res"
+      ]
+    ]
+  },
+  {
+    "id": "fn_res",
+    "type": "function",
+    "z": "f_delta",
+    "name": "Resumen para el SCADA",
+    "func": "const r = msg.payload;\nmsg.topic = 'celda/eventos/delta';\nmsg.payload = { evento: 'rutina_terminada', metodo: r.solver + ' + ' + r.controlador,\n  error_rms_mm: r.metricas.rms_mm, error_max_mm: r.metricas.max_mm, fuente: r.fuente };\nreturn msg;",
+    "outputs": 1,
+    "x": 390,
+    "y": 170,
+    "wires": [
+      [
+        "out_evt",
+        "dbg_res"
+      ]
+    ]
+  },
+  {
+    "id": "out_evt",
+    "type": "mqtt out",
+    "z": "f_delta",
+    "name": "celda/eventos/delta",
+    "topic": "",
+    "qos": "1",
+    "retain": "false",
+    "broker": "b_mqtt",
+    "x": 660,
+    "y": 150,
+    "wires": []
+  },
+  {
+    "id": "dbg_res",
+    "type": "debug",
+    "z": "f_delta",
+    "name": "resultado",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "x": 640,
+    "y": 190,
+    "wires": []
+  },
+  {
+    "id": "in_rec",
+    "type": "mqtt in",
+    "z": "f_delta",
+    "name": "Recomendación (app Windows)",
+    "topic": "celda/delta/recommendation",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "b_mqtt",
+    "inputs": 0,
+    "x": 170,
+    "y": 250,
+    "wires": [
+      [
+        "dbg_rec"
+      ]
+    ]
+  },
+  {
+    "id": "dbg_rec",
+    "type": "debug",
+    "z": "f_delta",
+    "name": "recomendación",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "x": 450,
+    "y": 250,
+    "wires": []
+  },
+  {
+    "id": "in_cell_cmd",
+    "type": "mqtt in",
+    "z": "f_delta",
+    "name": "Orden de la celda",
+    "topic": "celda/orden/delta",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "b_mqtt",
+    "inputs": 0,
+    "x": 140,
+    "y": 340,
+    "wires": [
+      [
+        "fn_cmd"
+      ]
+    ]
+  },
+  {
+    "id": "fn_cmd",
+    "type": "function",
+    "z": "f_delta",
+    "name": "Orden celda -> robot",
+    "func": "// Órdenes de la celda. Ejemplos:\n//  {\"accion\":\"rutina\",\"rutina\":\"circulo\",\"parametros\":{\"radio\":60}}         -> vía app de escritorio (con recomendación)\n//  {\"accion\":\"pick_place\",\"origen_mm\":[-60,0,-300],\"destino_mm\":[60,0,-300]} -> directo a la Pi\n//  {\"accion\":\"paro\"} | {\"accion\":\"home\"}\nconst o = msg.payload;\nif (o.accion === 'paro') { msg.topic = 'celda/delta/cmd/stop'; msg.payload = {}; return msg; }\nif (o.accion === 'home') { msg.topic = 'celda/delta/cmd/home'; msg.payload = {}; return msg; }\nif (o.accion === 'rutina') {\n  msg.topic = 'celda/delta/app/rutina';\n  msg.payload = { id: o.id || ('celda-' + Date.now()), rutina: o.rutina, parametros: o.parametros || {},\n                  metodo: o.metodo || 'recomendado', carga_g: o.carga_g || 0, carga_conocida: o.carga_conocida !== false };\n  return msg;\n}\nif (o.accion === 'pick_place') {\n  const a = o.origen_mm, b = o.destino_mm;\n  const c = [(a[0]+b[0])/2000, (a[1]+b[1])/2000, (a[2]+b[2])/2000];\n  const ancho = Math.hypot(b[0]-a[0], b[1]-a[1]) / 1000;\n  msg.topic = 'celda/delta/cmd/run';\n  msg.payload = { rutina: {kind:'pick_place', center:c, ancho:ancho, alto:0.025, T:o.T || 0.8},\n                  solver: o.solver || 'analitico', controlador: o.controlador || 'pid',\n                  carga: o.carga || 0, carga_conocida: true, tolerancia_mm: o.tolerancia_mm || 2 };\n  return msg;\n}\nnode.warn('Acción desconocida: ' + o.accion);\nreturn null;",
+    "outputs": 1,
+    "x": 380,
+    "y": 340,
+    "wires": [
+      [
+        "out_cmd"
+      ]
+    ]
+  },
+  {
+    "id": "out_cmd",
+    "type": "mqtt out",
+    "z": "f_delta",
+    "name": "órdenes al Delta",
+    "topic": "",
+    "qos": "1",
+    "retain": "false",
+    "broker": "b_mqtt",
+    "x": 630,
+    "y": 340,
+    "wires": []
+  },
+  {
+    "id": "inj_home",
+    "type": "inject",
+    "z": "f_delta",
+    "name": "Home",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "topic": "celda/delta/cmd/home",
+    "payload": "{}",
+    "payloadType": "json",
+    "repeat": "",
+    "once": false,
+    "x": 110,
+    "y": 420,
+    "wires": [
+      [
+        "out_cmd"
+      ]
+    ]
+  },
+  {
+    "id": "inj_stop",
+    "type": "inject",
+    "z": "f_delta",
+    "name": "PARO",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "topic": "celda/delta/cmd/stop",
+    "payload": "{}",
+    "payloadType": "json",
+    "repeat": "",
+    "once": false,
+    "x": 110,
+    "y": 460,
+    "wires": [
+      [
+        "out_cmd"
+      ]
+    ]
+  },
+  {
+    "id": "inj_pp",
+    "type": "inject",
+    "z": "f_delta",
+    "name": "Pick & place de prueba",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "payload": "{\"accion\":\"pick_place\",\"origen_mm\":[-60,0,-300],\"destino_mm\":[60,0,-300],\"T\":0.8}",
+    "payloadType": "json",
+    "repeat": "",
+    "once": false,
+    "x": 150,
+    "y": 500,
+    "wires": [
+      [
+        "fn_cmd"
+      ]
+    ]
+  },
+  {
+    "id": "cm_rut",
+    "type": "comment",
+    "z": "f_delta",
+    "name": "Rutinas vía la app de escritorio (la app recomienda el método y la envía a la Pi). Active en la app: Análisis → Registro → «Aceptar rutinas de Node-RED»",
+    "info": "",
+    "x": 520,
+    "y": 560,
+    "wires": []
+  },
+  {
+    "id": "inj_r0",
+    "type": "inject",
+    "z": "f_delta",
+    "name": "Pick & Place",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "celda/delta/app/rutina",
+    "payload": "{\"rutina\": \"pick_place\", \"parametros\": {\"cx\": 0, \"cy\": 0, \"cz\": -300, \"ancho\": 120, \"alto\": 25, \"T\": 0.8, \"ciclos\": 1}, \"metodo\": \"recomendado\", \"carga_g\": 0, \"carga_conocida\": true}",
+    "payloadType": "json",
+    "x": 170,
+    "y": 600,
+    "wires": [
+      [
+        "fn_id"
+      ]
+    ]
+  },
+  {
+    "id": "inj_r1",
+    "type": "inject",
+    "z": "f_delta",
+    "name": "Círculo",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "celda/delta/app/rutina",
+    "payload": "{\"rutina\": \"circulo\", \"parametros\": {\"cx\": 0, \"cy\": 0, \"cz\": -300, \"radio\": 60, \"T\": 2, \"vueltas\": 1}, \"metodo\": \"recomendado\", \"carga_g\": 0, \"carga_conocida\": true}",
+    "payloadType": "json",
+    "x": 170,
+    "y": 640,
+    "wires": [
+      [
+        "fn_id"
+      ]
+    ]
+  },
+  {
+    "id": "inj_r2",
+    "type": "inject",
+    "z": "f_delta",
+    "name": "Hélice",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "celda/delta/app/rutina",
+    "payload": "{\"rutina\": \"helice\", \"parametros\": {\"cx\": 0, \"cy\": 0, \"cz\": -300, \"radio\": 50, \"altura\": 60, \"T\": 3, \"vueltas\": 2}, \"metodo\": \"recomendado\", \"carga_g\": 0, \"carga_conocida\": true}",
+    "payloadType": "json",
+    "x": 170,
+    "y": 680,
+    "wires": [
+      [
+        "fn_id"
+      ]
+    ]
+  },
+  {
+    "id": "inj_r3",
+    "type": "inject",
+    "z": "f_delta",
+    "name": "Cuadrado con esquinas",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "celda/delta/app/rutina",
+    "payload": "{\"rutina\": \"cuadrado\", \"parametros\": {\"cx\": 0, \"cy\": 0, \"cz\": -300, \"lado\": 100, \"T\": 2}, \"metodo\": \"recomendado\", \"carga_g\": 0, \"carga_conocida\": true}",
+    "payloadType": "json",
+    "x": 170,
+    "y": 720,
+    "wires": [
+      [
+        "fn_id"
+      ]
+    ]
+  },
+  {
+    "id": "inj_r4",
+    "type": "inject",
+    "z": "f_delta",
+    "name": "Punto a punto",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "celda/delta/app/rutina",
+    "payload": "{\"rutina\": \"p2p\", \"parametros\": {\"x0\": 0, \"y0\": 0, \"z0\": -300, \"x1\": 80, \"y1\": 50, \"z1\": -340, \"T\": 1}, \"metodo\": \"recomendado\", \"carga_g\": 0, \"carga_conocida\": true}",
+    "payloadType": "json",
+    "x": 170,
+    "y": 760,
+    "wires": [
+      [
+        "fn_id"
+      ]
+    ]
+  },
+  {
+    "id": "inj_r5",
+    "type": "inject",
+    "z": "f_delta",
+    "name": "Puntos XYZ (editor)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "celda/delta/app/rutina",
+    "payload": "{\"rutina\": \"puntos\", \"parametros\": {\"interp\": \"quintico\", \"puntos\": [{\"x\": 0, \"y\": 0, \"z\": -300, \"t\": 0, \"pausa\": 0}, {\"x\": 60, \"y\": 0, \"z\": -320, \"t\": 0.6, \"pausa\": 0.2}, {\"x\": 60, \"y\": 60, \"z\": -300, \"t\": 0.6, \"pausa\": 0}, {\"x\": -40, \"y\": 50, \"z\": -330, \"t\": 0.8, \"pausa\": 0}, {\"x\": 0, \"y\": 0, \"z\": -300, \"t\": 0.8, \"pausa\": 0}]}, \"metodo\": \"recomendado\", \"carga_g\": 0, \"carga_conocida\": true}",
+    "payloadType": "json",
+    "x": 170,
+    "y": 800,
+    "wires": [
+      [
+        "fn_id"
+      ]
+    ]
+  },
+  {
+    "id": "fn_id",
+    "type": "function",
+    "z": "f_delta",
+    "name": "Agregar id de orden",
+    "func": "msg.payload.id = msg.payload.id || ('nr-' + Date.now());\nreturn msg;",
+    "outputs": 1,
+    "x": 430,
+    "y": 700,
+    "wires": [
+      [
+        "out_app"
+      ]
+    ]
+  },
+  {
+    "id": "out_app",
+    "type": "mqtt out",
+    "z": "f_delta",
+    "name": "celda/delta/app/rutina",
+    "topic": "",
+    "qos": "1",
+    "retain": "false",
+    "broker": "b_mqtt",
+    "x": 680,
+    "y": 700,
+    "wires": []
+  },
+  {
+    "id": "in_ack",
+    "type": "mqtt in",
+    "z": "f_delta",
+    "name": "Respuesta de la app",
+    "topic": "celda/delta/app/estado",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "b_mqtt",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 860,
+    "wires": [
+      [
+        "fn_ack",
+        "dbg_ack"
+      ]
+    ]
+  },
+  {
+    "id": "fn_ack",
+    "type": "function",
+    "z": "f_delta",
+    "name": "Estado de la orden -> celda",
+    "func": "const a = msg.payload;\nmsg.topic = 'celda/eventos/delta';\nmsg.payload = { evento: 'orden_' + a.evento, id: a.id, motivo: a.motivo,\n  metodo: a.solver ? a.solver + ' + ' + a.controlador : undefined,\n  error_rms_mm: a.metricas ? a.metricas.rms_mm : undefined };\nnode.status({fill: a.evento === 'terminada' || a.evento === 'aceptada' ? 'green' : 'red', shape: 'dot', text: a.evento + ' ' + (a.id || '')});\nreturn msg;",
+    "outputs": 1,
+    "x": 420,
+    "y": 860,
+    "wires": [
+      [
+        "out_evt"
+      ]
+    ]
+  },
+  {
+    "id": "dbg_ack",
+    "type": "debug",
+    "z": "f_delta",
+    "name": "respuesta app",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "x": 410,
+    "y": 900,
+    "wires": []
+  },
+  {
+    "id": "cm_mot",
+    "type": "comment",
+    "z": "f_delta",
+    "name": "Telemetría de los motores (20 Hz) y alarmas de la Pi",
+    "info": "",
+    "x": 230,
+    "y": 940,
+    "wires": []
+  },
+  {
+    "id": "in_tel",
+    "type": "mqtt in",
+    "z": "f_delta",
+    "name": "Telemetría MX-64",
+    "topic": "celda/delta/telemetria",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "b_mqtt",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 140,
+    "y": 980,
+    "wires": [
+      [
+        "fn_tel"
+      ]
+    ]
+  },
+  {
+    "id": "fn_tel",
+    "type": "function",
+    "z": "f_delta",
+    "name": "Motores -> celda (1 Hz)",
+    "func": "// Reduce la telemetría a 1 Hz para el SCADA y marca el estado del nodo con la T máxima.\nconst now = Date.now();\nif (now - (context.get('t') || 0) < 1000) return null;\ncontext.set('t', now);\nconst m = msg.payload.motores;\nconst tmax = Math.max(...m.map(x => x.temp_c));\nnode.status({fill: tmax >= 65 ? 'red' : 'green', shape: 'dot', text: 'T máx ' + tmax.toFixed(0) + ' °C'});\nmsg.topic = 'celda/estado/delta/motores';\nmsg.payload = m.map(x => ({ id: x.id, q_deg: +x.q_deg.toFixed(2), w_rpm: +x.w_rpm.toFixed(1),\n  par_nm: +x.par_nm.toFixed(3), corriente_a: +x.corriente_a.toFixed(3), carga_pct: +x.carga_pct.toFixed(1),\n  tension_v: +x.tension_v.toFixed(1), temp_c: x.temp_c, error: x.error_txt || null }));\nreturn msg;",
+    "outputs": 1,
+    "x": 400,
+    "y": 980,
+    "wires": [
+      [
+        "out_mot",
+        "dbg_mot"
+      ]
+    ]
+  },
+  {
+    "id": "out_mot",
+    "type": "mqtt out",
+    "z": "f_delta",
+    "name": "celda/estado/delta/motores",
+    "topic": "",
+    "qos": "0",
+    "retain": "true",
+    "broker": "b_mqtt",
+    "x": 690,
+    "y": 960,
+    "wires": []
+  },
+  {
+    "id": "dbg_mot",
+    "type": "debug",
+    "z": "f_delta",
+    "name": "motores",
+    "active": false,
+    "tosidebar": true,
+    "complete": "payload",
+    "x": 650,
+    "y": 1000,
+    "wires": []
+  },
+  {
+    "id": "in_alm",
+    "type": "mqtt in",
+    "z": "f_delta",
+    "name": "Alarmas de la Pi",
+    "topic": "celda/delta/alarma",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "b_mqtt",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 140,
+    "y": 1060,
+    "wires": [
+      [
+        "fn_alm",
+        "dbg_alm"
+      ]
+    ]
+  },
+  {
+    "id": "fn_alm",
+    "type": "function",
+    "z": "f_delta",
+    "name": "Alarma -> celda",
+    "func": "msg.topic = 'celda/eventos/delta';\nmsg.payload = { evento: 'alarma_' + msg.payload.nivel, motivo: msg.payload.motivo, motor: msg.payload.motor };\nreturn msg;",
+    "outputs": 1,
+    "x": 380,
+    "y": 1060,
+    "wires": [
+      [
+        "out_evt"
+      ]
+    ]
+  },
+  {
+    "id": "dbg_alm",
+    "type": "debug",
+    "z": "f_delta",
+    "name": "alarmas",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "x": 370,
+    "y": 1100,
+    "wires": []
+  },
+  {
+    "id": "in_st",
+    "type": "mqtt in",
+    "z": "f_delta",
+    "name": "Pi en línea",
+    "topic": "celda/delta/status",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "b_mqtt",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 130,
+    "y": 1160,
+    "wires": [
+      [
+        "fn_st"
+      ]
+    ]
+  },
+  {
+    "id": "fn_st",
+    "type": "function",
+    "z": "f_delta",
+    "name": "Indicador Pi",
+    "func": "node.status({fill: msg.payload.online ? 'green' : 'red', shape: 'dot', text: msg.payload.online ? 'Pi en línea' : 'Pi desconectada'});\nreturn msg;",
+    "outputs": 1,
+    "x": 340,
+    "y": 1160,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "inj_ton",
+    "type": "inject",
+    "z": "f_delta",
+    "name": "Torque ON",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "celda/delta/cmd/enable",
+    "payload": "{\"on\":true}",
+    "payloadType": "json",
+    "x": 130,
+    "y": 1220,
+    "wires": [
+      [
+        "out_cmd"
+      ]
+    ]
+  },
+  {
+    "id": "inj_rut_celda",
+    "type": "inject",
+    "z": "f_delta",
+    "name": "Orden de celda: hélice",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"accion\":\"rutina\",\"rutina\":\"helice\",\"parametros\":{\"radio\":40}}",
+    "payloadType": "json",
+    "x": 160,
+    "y": 1260,
+    "wires": [
+      [
+        "fn_cmd"
+      ]
+    ]
+  },
+  {
+    "id": "inj_tool_home",
+    "type": "inject",
+    "z": "f_delta",
+    "name": "Brazo 3GL: centro",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "celda/delta/cmd/herramienta",
+    "payload": "{\"articulaciones_deg\": {\"Giro\": 0, \"Hombro\": 0, \"Codo\": 0}}",
+    "payloadType": "json",
+    "x": 150,
+    "y": 1300,
+    "wires": [
+      [
+        "out_cmd"
+      ]
+    ]
+  },
+  {
+    "id": "inj_tool_pose",
+    "type": "inject",
+    "z": "f_delta",
+    "name": "Brazo 3GL: pose de prueba",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "celda/delta/cmd/herramienta",
+    "payload": "{\"articulaciones_deg\": {\"Giro\": 30, \"Hombro\": -30, \"Codo\": 45}}",
+    "payloadType": "json",
+    "x": 150,
+    "y": 1340,
+    "wires": [
+      [
+        "out_cmd"
+      ]
+    ]
+  },
+  {
+    "id": "cm_tool",
+    "type": "comment",
+    "z": "f_delta",
+    "name": "Brazo 3GL (AX-12A 7-9): celda/delta/cmd/herramienta {articulaciones_deg:{Giro,Hombro,Codo}}; telemetría en celda/delta/herramienta/telemetria",
+    "info": "",
+    "x": 330,
+    "y": 1380,
+    "wires": []
+  }
+]
